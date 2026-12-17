@@ -3,6 +3,7 @@ import Stack from '../components/Stack'
 import Services from '../components/Services'
 import Process from '../components/Process'
 import WhyChooseUs from '../components/WhyChooseUs'
+import Results from '../components/Results'
 import FAQ from '../components/FAQ'
 import CTASection from '../components/CTASection'
 
@@ -19,6 +20,7 @@ export default function Home() {
       <Services />
       <Process />
       <WhyChooseUs />
+      <Results />
       <FAQ />
       <CTASection />
     </div>

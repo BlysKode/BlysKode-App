@@ -3,6 +3,11 @@ const STACK = [
   'OpenAI', 'AWS', 'Azure', 'Kubernetes', 'Terraform',
 ]
 
+const ALSO = [
+  'TypeScript', 'Go', 'PostgreSQL', 'Redis', 'GraphQL', 'Flutter', 'Swift', 'Kotlin',
+  'Google Cloud', 'Docker', 'GitHub Actions', 'LangChain', 'PyTorch', 'Stripe', 'Playwright',
+]
+
 export default function Stack() {
   return (
     <section className="py-6 sm:py-7" aria-labelledby="stack-heading">
@@ -17,6 +22,9 @@ export default function Stack() {
             </li>
           ))}
         </ul>
+        <p className="mt-4 max-w-[95ch] text-[0.88rem] leading-relaxed text-muted">
+          We also work with {ALSO.join(', ')}.
+        </p>
       </div>
     </section>
   )

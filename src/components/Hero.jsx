@@ -38,7 +38,7 @@ export default function Hero() {
 
           <p className="hero-lift mt-4 max-w-[36em] text-[1.02rem] leading-[1.5] text-body sm:mt-5 sm:text-[1.15rem]">
             <span className="hidden sm:inline">
-              The engineering team founders bring in when a product has to exist.{' '}
+              Blyskode is the engineering team founders bring in when a product has to exist.{' '}
             </span>
             Web, mobile, AI and cloud, built in increments you can see running from the first week.
           </p>

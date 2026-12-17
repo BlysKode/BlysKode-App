@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { Cloud, Code2 } from 'lucide-react'
+import { SPECIALIZED_LIST } from '../data/services'
 import { revealIn } from '../lib/motion'
 
 const PRACTICES = [
@@ -44,8 +45,8 @@ export default function Services() {
             Three practices, <span className="sm:block">one accountable team.</span>
           </h2>
           <p className="hidden text-[1.1rem] leading-normal text-body sm:block">
-            Product engineering, applied AI and cloud under one roof, so nothing falls between
-            contractors.
+            Most of our work sits where product engineering, applied AI and cloud meet. You get one
+            team across all three, so nothing falls between contractors.
           </p>
         </div>
 
@@ -83,6 +84,24 @@ export default function Services() {
               </div>
             </Link>
           ))}
+        </div>
+
+        <div data-reveal className="card mt-3.5 p-5 sm:mt-5 sm:p-6 lg:p-7">
+          <h3 className="text-[1.15rem]">Also delivered as standalone engagements</h3>
+          <ul className="mt-4 grid gap-x-8 gap-y-1 sm:mt-5 sm:grid-cols-2 sm:gap-y-5 lg:grid-cols-3">
+            {SPECIALIZED_LIST.map((service) => (
+              <li key={service.slug}>
+                <Link to={`/services/${service.slug}`} className="group block py-2 sm:py-0">
+                  <span className="text-[0.98rem] font-semibold text-ink-soft transition-colors group-hover:text-signal">
+                    {service.title}
+                  </span>
+                  <span className="mt-0.5 block text-[0.88rem] leading-snug text-muted">
+                    {service.tagline}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
