@@ -30,7 +30,7 @@ export default function NotFound() {
             <li key={item.to}>
               <Link
                 to={item.to}
-                className="group flex items-center justify-between bg-white px-5 py-3.5 text-[0.92rem] font-medium text-ink transition-colors hover:bg-paper-soft hover:text-signal"
+                className="group flex items-center justify-between bg-paper-soft px-5 py-3.5 text-[0.92rem] font-medium text-ink transition-colors hover:bg-paper-mute hover:text-signal"
               >
                 {item.label}
                 <ArrowUpRight size={15} className="text-faint group-hover:text-signal" />

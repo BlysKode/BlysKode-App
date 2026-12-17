@@ -1,44 +1,30 @@
 import { Link } from 'react-router-dom'
 
-/**
- * The mark is a shell prompt: a chevron and a cursor rule. It says software
- * company without resorting to a gradient, and it stays legible at 24px in a
- * favicon or a footer.
- */
-export function BrandMark({ size = 32, className = '' }) {
+/** A bold B on the brand gradient, with a status light in the corner. */
+export function BrandMark({ size = 40, className = '' }) {
   return (
     <span
-      className={`grid shrink-0 place-items-center rounded-[9px] bg-ink ${className}`}
-      style={{ width: size, height: size }}
+      className={`relative grid shrink-0 place-items-center rounded-[26%] bg-linear-to-br from-grad-from to-grad-to font-extrabold text-white ${className}`}
+      style={{ width: size, height: size, fontSize: size * 0.6, lineHeight: 1 }}
       aria-hidden="true"
     >
-      <svg
-        width={size * 0.6}
-        height={size * 0.6}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M7 7.5 12.5 12 7 16.5" />
-        <path d="M14.5 16.5H18" />
-      </svg>
+      B
+      <span className="absolute top-[12%] right-[12%] size-[18%] rounded-full bg-[#67e8f9]" />
     </span>
   )
 }
 
-export default function Brand({ to = '/', onDark = false, size = 32, className = '' }) {
+export default function Brand({ to = '/', size = 40, className = '' }) {
   return (
     <Link
       to={to}
-      className={`inline-flex items-center gap-2.5 font-display text-[1.12rem] font-semibold tracking-[-0.02em] ${
-        onDark ? 'text-white' : 'text-ink'
-      } ${className}`}
+      aria-label="Blyskode home"
+      className={`inline-flex items-center gap-3 font-display text-[1.4rem] font-extrabold tracking-[-0.03em] text-ink ${className}`}
     >
-      <BrandMark size={size} className={onDark ? 'bg-white/12 ring-1 ring-white/20' : ''} />
-      <span>Blyskode</span>
+      <BrandMark size={size} />
+      <span>
+        Blys<span className="text-signal">kode</span>
+      </span>
     </Link>
   )
 }

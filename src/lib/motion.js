@@ -40,40 +40,6 @@ export function revealIn(scope, options = {}) {
 }
 
 /**
- * Split a text node into per-word spans wrapped in an overflow-hidden mask,
- * so words can rise into place from behind their own baseline.
- *
- * Returns the word elements. Done in JS rather than markup because the copy
- * needs to stay one readable string in the source and one string to a screen
- * reader; the wrapper carries the original text as its accessible name.
- */
-export function splitWords(el) {
-  if (!el || el.dataset.split === 'done') {
-    return el ? Array.from(el.querySelectorAll('.word')) : []
-  }
-  const text = el.textContent
-  el.setAttribute('aria-label', text)
-  el.dataset.split = 'done'
-  el.textContent = ''
-
-  const words = []
-  text.split(/\s+/).forEach((word, i, all) => {
-    const mask = document.createElement('span')
-    mask.className = 'inline-block overflow-hidden align-bottom'
-    mask.setAttribute('aria-hidden', 'true')
-
-    const inner = document.createElement('span')
-    inner.className = 'word inline-block'
-    inner.textContent = word
-    mask.appendChild(inner)
-    el.appendChild(mask)
-    if (i < all.length - 1) el.appendChild(document.createTextNode(' '))
-    words.push(inner)
-  })
-  return words
-}
-
-/**
  * Count a number up when it scrolls into view.
  *
  * `format` receives the raw number so callers can add a suffix or a separator
@@ -95,32 +61,4 @@ export function countUp(el, to, { format = (n) => String(Math.round(n)), duratio
     },
     scrollTrigger: { trigger: el, start: 'top 90%', once: true },
   })
-}
-
-/**
- * Run `fn` only while `el` is on screen and the tab is visible.
- *
- * Looping demos are decorative: leaving one running behind a switched-away tab
- * burns battery for nobody's benefit. Returns a cleanup function.
- */
-export function whileVisible(el, { play, pause }) {
-  if (!el || typeof IntersectionObserver === 'undefined') return () => {}
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => (entry.isIntersecting && !document.hidden ? play() : pause()))
-    },
-    { threshold: 0.25 },
-  )
-  io.observe(el)
-
-  const onVisibility = () => {
-    if (document.hidden) pause()
-  }
-  document.addEventListener('visibilitychange', onVisibility)
-
-  return () => {
-    io.disconnect()
-    document.removeEventListener('visibilitychange', onVisibility)
-  }
 }

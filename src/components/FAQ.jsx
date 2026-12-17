@@ -35,7 +35,7 @@ function FAQItem({ q, a, open, onToggle, id }) {
           { height: 'auto', opacity: 1, duration: 0.42, ease: 'power3.out' },
         )
       } else {
-        gsap.to(el, { height: 0, opacity: 0, duration: 0.28, ease: 'power2.in' })
+        gsap.to(el, { height: 0, opacity: 0, duration: 0.28, ease: 'power3.out' })
       }
     },
     { dependencies: [open] },
@@ -62,8 +62,8 @@ function FAQItem({ q, a, open, onToggle, id }) {
             aria-hidden="true"
             className={`grid size-7 shrink-0 place-items-center rounded-full border transition-all duration-300 ${
               open
-                ? 'rotate-45 border-signal bg-signal text-white'
-                : 'border-line bg-white text-muted'
+                ? 'rotate-45 border-signal bg-signal text-paper'
+                : 'border-line bg-paper-soft text-muted'
             }`}
           >
             <Plus size={15} />
@@ -84,13 +84,13 @@ export default function FAQ() {
   useGSAP(() => revealIn(root.current, { stagger: 0.05 }), { scope: root })
 
   return (
-    <section id="faq" ref={root} className="border-t border-line bg-paper-soft section-lg">
+    <section id="faq" ref={root} className="section-home">
       <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p data-reveal className="eyebrow">
             Questions
           </p>
-          <h2 data-reveal className="mt-5 text-[2.1rem] sm:text-[2.5rem]">
+          <h2 data-reveal className="mt-3 text-[1.85rem] sm:text-[2.6rem] lg:text-[3rem]">
             Answered before you ask.
           </h2>
           <p data-reveal className="mt-5 text-[0.98rem] leading-relaxed text-body">

@@ -39,7 +39,7 @@ export default function PageHeader({
 
   return (
     <header ref={root} className="page-head relative overflow-hidden border-b border-line">
-      <div className="grid-faint pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="glow-top pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className={`shell relative ${align === 'center' ? 'text-center' : ''}`}>
         {trail && (

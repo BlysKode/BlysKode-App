@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
-import { ArrowRight, CalendarDays, Check, Mail, MapPin, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Check } from 'lucide-react'
 import { revealIn } from '../lib/motion'
 
 const CONTACT_EMAIL = 'blyskode@gmail.com'
@@ -22,17 +23,12 @@ const BUDGETS = ['Under $5k', '$5k to $15k', '$15k to $50k', 'Over $50k', 'Not s
 const TIMELINES = ['As soon as possible', '1 to 3 months', '3 to 6 months', 'Flexible']
 
 const PROMISES = [
-  'A reply from an engineer, not a sales inbox',
-  'A written scope and an honest estimate inside one business day',
-  'No retainer talk until we agree the work is worth doing',
+  'Reply from an engineer, not a sales inbox',
+  'Written scope and honest estimate in 1 business day',
+  'No retainer talk until the work is worth doing',
 ]
 
-const FIELD =
-  'w-full rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-[0.92rem] text-white placeholder:text-white/55 transition-colors focus:border-white/40 focus:bg-white/10 focus:outline-none'
-
-const SELECT = `${FIELD} field-dark cursor-pointer`
-
-const LABEL = 'mb-1.5 block text-[0.78rem] font-medium tracking-wide text-white/55'
+const LABEL = 'mb-1.5 block text-[0.82rem] font-medium text-[#475a70]'
 
 const EMPTY_FORM = {
   name: '',
@@ -45,7 +41,13 @@ const EMPTY_FORM = {
   botcheck: '',
 }
 
-export default function CTASection({ titleAs: Title = 'h2' }) {
+/**
+ * The closing panel. On the home page the form asks for three things; the
+ * contact page passes `detailed` and also collects company, service, budget
+ * and timeline. On a phone the home page links to /contact instead of
+ * unrolling a form at the end of a long scroll.
+ */
+export default function CTASection({ titleAs: Title = 'h2', detailed = false }) {
   const root = useRef(null)
   const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
@@ -61,15 +63,20 @@ export default function CTASection({ titleAs: Title = 'h2' }) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `Project inquiry: ${form.service} (${form.name})`,
+          subject: detailed
+            ? `Project inquiry: ${form.service} (${form.name})`
+            : `Project inquiry (${form.name})`,
           from_name: 'Blyskode Website',
           botcheck: form.botcheck,
           Name: form.name,
           'Work Email': form.email,
-          Company: form.company,
-          Service: form.service,
-          Budget: form.budget,
-          Timeline: form.timeline,
+          // Only send what was actually asked, never an untouched default.
+          ...(detailed && {
+            Company: form.company,
+            Service: form.service,
+            Budget: form.budget,
+            Timeline: form.timeline,
+          }),
           'Project Description': form.message,
         }),
       })
@@ -84,225 +91,185 @@ export default function CTASection({ titleAs: Title = 'h2' }) {
   useGSAP(() => revealIn(root.current, { stagger: 0.06 }), { scope: root })
 
   return (
-    <section id="contact" ref={root} className="band-dark section-lg">
-      <div className="grid-faint-dark pointer-events-none absolute inset-0" aria-hidden="true" />
-
-      <div className="shell relative grid gap-10 sm:gap-14 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-20">
-        {/* Pitch */}
-        <div>
-          <p data-reveal className="eyebrow eyebrow-onDark">
-            Start a project
-          </p>
-          <Title
-            data-reveal
-            className="mt-4 max-w-[16ch] text-[1.85rem] text-white sm:mt-5 sm:text-[2.6rem]"
-          >
-            Tell us what you are building.
-          </Title>
-          <p data-reveal className="mt-5 max-w-[48ch] text-[1.02rem] leading-[1.68] text-white/65">
-            Send over the brief, however rough. We read every one ourselves and come back with a
-            scope, a timeline and a number.
-          </p>
-
-          <ul data-reveal className="mt-8 space-y-3">
-            {PROMISES.map((promise) => (
-              <li key={promise} className="flex gap-3 text-[0.93rem] text-white/75">
-                <Check size={16} className="mt-1 shrink-0 text-white/45" strokeWidth={2.5} />
-                {promise}
-              </li>
-            ))}
-          </ul>
-
-          <a
-            data-reveal
-            href="https://calendly.com/blyskode/30min"
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-onDark mt-9"
-          >
-            <CalendarDays size={16} />
-            Book a 30 minute call
-            <ArrowRight size={16} className="arrow" />
-          
-              <span className="sr-only"> (opens in a new tab)</span></a>
-
-          <ul data-reveal className="mt-10 space-y-3.5 border-t border-white/10 pt-8 text-[0.9rem]">
-            <li className="flex items-center gap-3 text-white/70">
-              <Mail size={16} className="shrink-0 text-white/40" />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-white">
-                {CONTACT_EMAIL}
-              </a>
-            </li>
-            <li className="flex items-center gap-3 text-white/70">
-              <Phone size={16} className="shrink-0 text-white/40" />
-              <a href="tel:+13473667437" className="transition-colors hover:text-white">
-                +1 (347) 366 7437
-              </a>
-            </li>
-            <li className="flex items-center gap-3 text-white/70">
-              <MapPin size={16} className="shrink-0 text-white/40" />
-              Brooklyn, New York
-            </li>
-          </ul>
-        </div>
-
-        {/* Form */}
-        <form
+    <section id="contact" ref={root} className="section-home">
+      <div className="shell">
+        <div
           data-reveal
-          onSubmit={handleSubmit}
-          className="rounded-xl border border-white/12 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-8"
+          className="band-dark grid gap-8 rounded-[28px] px-5 py-7 sm:px-10 sm:py-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:gap-16 lg:px-[52px]"
         >
-          {/* Honeypot. Humans never see it, bots fill it and get rejected. */}
-          <input
-            type="text"
-            name="botcheck"
-            value={form.botcheck}
-            onChange={set('botcheck')}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="absolute -left-[9999px] size-0 opacity-0"
-          />
+          <div>
+            <Title className="text-[1.7rem] leading-[1.15] text-white sm:text-[2.4rem] xl:text-[2.7rem]">
+              Tell us what you are building.
+            </Title>
+            <p
+              className={`mt-5 max-w-[34em] text-[1.02rem] leading-normal text-white/85 sm:block sm:text-[1.12rem] ${
+                detailed ? '' : 'hidden'
+              }`}
+            >
+              Send the brief, however rough. We read every one ourselves and come back with a
+              scope, a timeline and a number within one business day.
+            </p>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="inq-name" className={LABEL}>
-                Name
-              </label>
+            <ul className={`mt-6 space-y-3.5 sm:block ${detailed ? '' : 'hidden'}`}>
+              {PROMISES.map((promise) => (
+                <li key={promise} className="flex gap-3 text-[0.98rem] font-medium text-white">
+                  <Check size={17} className="mt-1 shrink-0" strokeWidth={2.6} aria-hidden="true" />
+                  {promise}
+                </li>
+              ))}
+            </ul>
+
+            {detailed && (
+              <a
+                href="https://calendly.com/blyskode/30min"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-onDark mt-8"
+              >
+                Book a 30 minute call
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+
+            {!detailed && (
+              <Link to="/contact" className="btn btn-primary mt-5 w-full sm:hidden">
+                Get a scoped estimate
+              </Link>
+            )}
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            className={`relative self-start rounded-[22px] bg-white p-5 sm:block sm:p-7 ${
+              detailed ? '' : 'hidden'
+            }`}
+          >
+            <p className="text-[1.25rem] font-bold text-[#0b1b2f]">Get a scoped estimate</p>
+
+            {/* Honeypot. Humans never see it, bots fill it and get rejected. */}
+            <input
+              type="text"
+              name="botcheck"
+              value={form.botcheck}
+              onChange={set('botcheck')}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] size-0 opacity-0"
+            />
+
+            <div className="mt-5 grid gap-3.5">
               <input
-                id="inq-name"
                 type="text"
                 required
                 autoComplete="name"
+                aria-label="Your name"
                 placeholder="Your name"
                 value={form.name}
                 onChange={set('name')}
-                className={FIELD}
+                className="field"
               />
-            </div>
-            <div>
-              <label htmlFor="inq-email" className={LABEL}>
-                Work email
-              </label>
               <input
-                id="inq-email"
                 type="email"
                 required
                 autoComplete="email"
-                placeholder="you@company.com"
+                aria-label="Work email"
+                placeholder="Work email"
                 value={form.email}
                 onChange={set('email')}
-                className={FIELD}
+                className="field"
               />
-            </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="inq-company" className={LABEL}>
-                Company <span className="text-white/55">(optional)</span>
-              </label>
-              <input
-                id="inq-company"
-                type="text"
-                autoComplete="organization"
-                placeholder="Company name"
-                value={form.company}
-                onChange={set('company')}
-                className={FIELD}
-              />
-            </div>
-            <div>
-              <label htmlFor="inq-service" className={LABEL}>
-                What you need
-              </label>
-              <select
-                id="inq-service"
-                value={form.service}
-                onChange={set('service')}
-                className={SELECT}
-              >
-                {SERVICES.map((s) => (
-                  <option key={s} className="text-ink">
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="inq-budget" className={LABEL}>
-                Budget
-              </label>
-              <select
-                id="inq-budget"
-                value={form.budget}
-                onChange={set('budget')}
-                className={SELECT}
-              >
-                {BUDGETS.map((b) => (
-                  <option key={b} className="text-ink">
-                    {b}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="inq-timeline" className={LABEL}>
-                Timeline
-              </label>
-              <select
-                id="inq-timeline"
-                value={form.timeline}
-                onChange={set('timeline')}
-                className={SELECT}
-              >
-                {TIMELINES.map((t) => (
-                  <option key={t} className="text-ink">
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="inq-message" className={LABEL}>
-                The brief
-              </label>
+              {detailed && (
+                <>
+                  <input
+                    type="text"
+                    autoComplete="organization"
+                    aria-label="Company, optional"
+                    placeholder="Company (optional)"
+                    value={form.company}
+                    onChange={set('company')}
+                    className="field"
+                  />
+                  <div>
+                    <label htmlFor="inq-service" className={LABEL}>
+                      What you need
+                    </label>
+                    <select
+                      id="inq-service"
+                      value={form.service}
+                      onChange={set('service')}
+                      className="field"
+                    >
+                      {SERVICES.map((option) => (
+                        <option key={option}>{option}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="inq-budget" className={LABEL}>
+                        Budget
+                      </label>
+                      <select
+                        id="inq-budget"
+                        value={form.budget}
+                        onChange={set('budget')}
+                        className="field"
+                      >
+                        {BUDGETS.map((option) => (
+                          <option key={option}>{option}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="inq-timeline" className={LABEL}>
+                        Timeline
+                      </label>
+                      <select
+                        id="inq-timeline"
+                        value={form.timeline}
+                        onChange={set('timeline')}
+                        className="field"
+                      >
+                        {TIMELINES.map((option) => (
+                          <option key={option}>{option}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </>
+              )}
               <textarea
-                id="inq-message"
                 required
-                rows={4}
-                placeholder="What are you building, who is it for, and what has to be true for it to be worth doing?"
+                rows={3}
+                aria-label="What are you building?"
+                placeholder="What are you building?"
                 value={form.message}
                 onChange={set('message')}
-                className={FIELD}
+                className="field"
               />
             </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={status === 'sending'}
-            className="btn btn-onDark mt-6 w-full disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {status === 'sending' ? 'Sending' : 'Send the brief'}
-            {status !== 'sending' && <ArrowRight size={16} className="arrow" />}
-          </button>
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="btn btn-primary mt-3.5 w-full disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {status === 'sending' ? 'Sending' : 'Send my brief'}
+            </button>
 
-          {status === 'success' && (
-            <p
-              role="status"
-              className="mt-4 flex items-start gap-2.5 rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-[0.88rem] text-white"
-            >
-              <Check size={16} className="mt-0.5 shrink-0" strokeWidth={2.5} />
-              Got it. You will hear back from one of us within one business day.
-            </p>
-          )}
-          {status === 'error' && (
-            <p
-              role="alert"
-              className="mt-4 rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-[0.88rem] text-white"
-            >
-              That did not send. Please try again, or email us directly at {CONTACT_EMAIL}.
-            </p>
-          )}
-        </form>
+            {status === 'success' && (
+              <p role="status" className="mt-4 rounded-xl bg-[#e7f8f1] px-4 py-3 text-[0.9rem] text-[#065f46]">
+                Got it. You will hear back from one of us within one business day.
+              </p>
+            )}
+            {status === 'error' && (
+              <p role="alert" className="mt-4 rounded-xl bg-[#fdecef] px-4 py-3 text-[0.9rem] text-[#9f1239]">
+                That did not send. Please try again, or email us directly at {CONTACT_EMAIL}.
+              </p>
+            )}
+          </form>
+        </div>
       </div>
     </section>
   )

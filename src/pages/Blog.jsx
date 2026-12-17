@@ -62,7 +62,7 @@ export default function Blog() {
                 <li key={post.slug} data-reveal>
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="group flex h-full flex-col bg-white p-7 transition-colors hover:bg-paper-soft"
+                    className="group flex h-full flex-col bg-paper-soft p-7 transition-colors hover:bg-paper-mute"
                   >
                     <div className="flex flex-wrap gap-1.5">
                       {post.tags.map((tag) => (

@@ -22,7 +22,7 @@ export default function Layout() {
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     ScrollTrigger.refresh()
-  }, [location.pathname, location.hash])
+  }, [location.pathname, location.hash, location.key])
 
   return (
     <>

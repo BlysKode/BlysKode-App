@@ -12,7 +12,7 @@ export default function Contact() {
           ]}
         />
       </div>
-      <CTASection titleAs="h1" />
+      <CTASection titleAs="h1" detailed />
     </>
   )
 }

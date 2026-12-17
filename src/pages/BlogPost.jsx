@@ -106,7 +106,7 @@ export default function BlogPost() {
                 <li key={p.slug}>
                   <Link
                     to={`/blog/${p.slug}`}
-                    className="group flex h-full flex-col bg-white p-6 transition-colors hover:bg-paper-soft"
+                    className="group flex h-full flex-col bg-paper-soft p-6 transition-colors hover:bg-paper-mute"
                   >
                     <h3 className="text-[1rem] leading-snug group-hover:text-signal">{p.title}</h3>
                     <p className="mt-auto pt-5 font-mono text-[0.73rem] text-muted">

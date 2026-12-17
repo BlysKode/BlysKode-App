@@ -138,7 +138,7 @@ export default function WooCommerceLanding() {
             <ul className="mt-10 grid gap-4 sm:grid-cols-2">
               {PAINS.map((pain) => (
                 <li key={pain} data-reveal className="card flex items-start gap-3.5 p-5">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#fdf0f2] text-rose">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-rose/15 text-rose">
                     <X size={13} strokeWidth={3} />
                   </span>
                   <span className="text-[0.94rem] leading-relaxed text-body">{pain}</span>
@@ -219,19 +219,19 @@ export default function WooCommerceLanding() {
             <div data-reveal className="band-dark rounded-2xl px-6 py-12 sm:px-12 lg:px-16">
               <div className="relative grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-center">
                 <div>
-                  <Search size={22} className="text-white/50" />
+                  <Search size={22} className="text-white/80" />
                   <h2 className="mt-5 text-[1.8rem] text-white sm:text-[2.1rem]">
                     Get a free store audit
                   </h2>
-                  <p className="mt-4 max-w-[56ch] text-[1rem] leading-[1.68] text-white/65">
+                  <p className="mt-4 max-w-[56ch] text-[1rem] leading-[1.68] text-white/85">
                     Send us your store and we will record a short video naming the three things
                     costing you the most sales, plus how we would fix each one. No cost, and no
                     obligation to hire us afterwards.
                   </p>
                   <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
                     {AUDIT_INCLUDES.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-[0.9rem] text-white/75">
-                        <Check size={15} className="mt-1 shrink-0 text-white/60" strokeWidth={2.5} />
+                      <li key={item} className="flex items-start gap-2.5 text-[0.9rem] text-white/90">
+                        <Check size={15} className="mt-1 shrink-0 text-white/80" strokeWidth={2.5} />
                         {item}
                       </li>
                     ))}
@@ -302,7 +302,7 @@ export default function WooCommerceLanding() {
                 <h2 className="text-[1.9rem] text-white sm:text-[2.3rem]">
                   Ready for a store that actually sells?
                 </h2>
-                <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.68] text-white/65">
+                <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.68] text-white/85">
                   Book the free audit and we will show you exactly what to fix, whether or not you
                   end up working with us.
                 </p>
@@ -316,7 +316,7 @@ export default function WooCommerceLanding() {
                   <ArrowRight size={16} className="arrow" />
                 
               <span className="sr-only"> (opens in a new tab)</span></a>
-                <p className="mt-6 text-[0.82rem] text-white/60">
+                <p className="mt-6 text-[0.82rem] text-white/80">
                   Free audit, no obligation, US based team in Brooklyn, New York.
                 </p>
               </div>

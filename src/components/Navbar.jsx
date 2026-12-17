@@ -17,13 +17,26 @@ const HIRE_MENU = HIRE_LIST.map((r) => ({
   hint: r.tagline,
 }))
 
+// The bar carries five links. The rest (roles, writing) sit in the mobile
+// sheet and the footer, so every page stays reachable from every page.
 const LINKS = [
   { label: 'Services', to: '/services', menu: SERVICE_MENU, footer: 'View all services' },
-  { label: 'Hire Developers', to: '/hire-developers', menu: HIRE_MENU, footer: 'View all roles' },
+  { label: 'Process', to: '/#process' },
   { label: 'Work', to: '/portfolio' },
   { label: 'About', to: '/about' },
-  { label: 'Blog', to: '/blog' },
+  { label: 'FAQ', to: '/#faq' },
 ]
+
+const MOBILE_LINKS = [
+  ...LINKS.slice(0, 1),
+  { label: 'Hire Developers', to: '/hire-developers', menu: HIRE_MENU, footer: 'View all roles' },
+  ...LINKS.slice(1),
+  { label: 'Blog', to: '/blog' },
+  { label: 'Contact', to: '/contact' },
+]
+
+/** Anchors on the home page are never the "current page", so no NavLink. */
+const isAnchor = (to) => to.includes('#')
 
 /* ------------------------------------------------------------------ desktop */
 
@@ -53,8 +66,8 @@ function MegaMenu({ link }) {
         to={link.to}
         aria-expanded={open}
         aria-current={active ? 'page' : undefined}
-        className={`inline-flex items-center gap-1 py-2 text-[0.92rem] font-medium transition-colors hover:text-ink ${
-          active ? 'text-ink' : 'text-body'
+        className={`inline-flex items-center gap-1 py-2 text-[0.92rem] font-medium transition-colors hover:text-signal ${
+          active ? 'text-signal' : 'text-ink-soft'
         }`}
       >
         {link.label}
@@ -66,19 +79,19 @@ function MegaMenu({ link }) {
 
       {/* pt-3 keeps a hover bridge between the trigger and the panel */}
       <div
-        className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-3 transition-all duration-200 ${
+        className={`absolute top-full left-0 z-50 pt-3 transition-all duration-200 ${
           open
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-1 opacity-0'
         }`}
       >
-        <div className="w-[620px] overflow-hidden rounded-xl border border-line bg-white shadow-[0_4px_10px_rgba(10,33,26,0.05),0_24px_50px_-16px_rgba(10,33,26,0.25)]">
+        <div className="w-[620px] overflow-hidden rounded-xl border border-line bg-paper-soft shadow-[0_24px_50px_-16px_rgba(0,0,0,0.7)]">
           <ul className="grid max-h-[62vh] grid-cols-2 gap-0.5 overflow-y-auto p-2.5">
             {link.menu.map((item) => (
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="group block rounded-lg px-3 py-2.5 transition-colors hover:bg-paper-soft"
+                  className="group block rounded-lg px-3 py-2.5 transition-colors hover:bg-paper-mute"
                 >
                   <span className="block text-[0.88rem] font-semibold text-ink transition-colors group-hover:text-signal">
                     {item.label}
@@ -92,7 +105,7 @@ function MegaMenu({ link }) {
           </ul>
           <Link
             to={link.to}
-            className="flex items-center justify-between border-t border-line bg-paper-soft px-5 py-3 text-[0.84rem] font-semibold text-ink transition-colors hover:text-signal"
+            className="flex items-center justify-between border-t border-line bg-paper-mute px-5 py-3 text-[0.84rem] font-semibold text-ink transition-colors hover:text-signal"
           >
             {link.footer}
             <ArrowRight size={15} />
@@ -108,6 +121,18 @@ function MegaMenu({ link }) {
 function MobileItem({ link, onNavigate }) {
   const [open, setOpen] = useState(false)
 
+  if (isAnchor(link.to)) {
+    return (
+      <Link
+        to={link.to}
+        onClick={onNavigate}
+        className="block min-h-12 border-b border-line-soft py-2.5 text-[1.02rem] font-medium text-ink"
+      >
+        {link.label}
+      </Link>
+    )
+  }
+
   if (!link.menu) {
     return (
       <NavLink
@@ -115,7 +140,7 @@ function MobileItem({ link, onNavigate }) {
         end={link.to === '/'}
         onClick={onNavigate}
         className={({ isActive }) =>
-          `block min-h-12 py-2.5 text-[1.02rem] font-medium ${isActive ? 'text-signal' : 'text-ink'}`
+          `block min-h-12 border-b border-line-soft py-2.5 text-[1.02rem] font-medium ${isActive ? 'text-signal' : 'text-ink'}`
         }
       >
         {link.label}
@@ -211,24 +236,32 @@ export default function Navbar() {
          is not punctured by it. */
       className={`fixed inset-x-0 top-0 z-[70] transition-[background-color,box-shadow,border-color] duration-300 ${
         stuck
-          ? 'border-b border-line bg-white/85 shadow-[0_1px_3px_rgba(10,33,26,0.04)] backdrop-blur-xl backdrop-saturate-150'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-b border-line bg-paper/90 backdrop-blur-xl'
+          : 'border-b border-line/60 bg-transparent'
       }`}
     >
-      <div className="shell flex h-[68px] items-center gap-8">
+      <div className="shell flex h-[76px] items-center gap-3 sm:gap-6 sm:h-[84px]">
         <Brand />
 
-        <nav className="ml-2 hidden items-center gap-7 lg:flex">
+        <nav className="mx-auto hidden items-center gap-10 lg:flex">
           {LINKS.map((link) =>
             link.menu ? (
               <MegaMenu key={link.label} link={link} />
+            ) : isAnchor(link.to) ? (
+              <Link
+                key={link.label}
+                to={link.to}
+                className="py-2 text-[0.92rem] font-medium text-ink-soft transition-colors hover:text-signal"
+              >
+                {link.label}
+              </Link>
             ) : (
               <NavLink
                 key={link.label}
                 to={link.to}
                 className={({ isActive }) =>
-                  `py-2 text-[0.92rem] font-medium transition-colors hover:text-ink ${
-                    isActive ? 'text-ink' : 'text-body'
+                  `py-2 text-[0.92rem] font-medium transition-colors hover:text-signal ${
+                    isActive ? 'text-signal' : 'text-ink-soft'
                   }`
                 }
               >
@@ -238,15 +271,10 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
-          <a
-            href="tel:+13473667437"
-            className="hidden text-[0.9rem] font-medium text-body transition-colors hover:text-ink xl:block"
-          >
-            +1 (347) 366 7437
-          </a>
-          <Link to="/contact" className="btn btn-primary btn-sm hidden lg:inline-flex">
-            Start a project
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <Link to="/contact" className="btn btn-primary px-5 lg:px-9">
+            <span className="lg:hidden">Start</span>
+            <span className="hidden lg:inline">Start a project</span>
           </Link>
           <button
             type="button"
@@ -271,9 +299,9 @@ export default function Navbar() {
       />
 
       {open && (
-        <div className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-line bg-white px-5 pt-2 pb-8 sm:px-7 lg:hidden">
+        <div className="max-h-[calc(100svh-76px)] overflow-y-auto border-t border-line bg-paper px-5 pt-2 pb-8 sm:px-7 lg:hidden">
           <nav>
-            {LINKS.map((link) => (
+            {MOBILE_LINKS.map((link) => (
               <MobileItem key={link.label} link={link} onNavigate={() => setOpen(false)} />
             ))}
           </nav>

@@ -3,43 +3,47 @@
 /* ==========================================================================
    Blyskode design system
 
-   One accent, worked hard. Deep navy carries the brand and every primary
-   action; the signal blue is reserved for links, eyebrows and focus, so it
-   still reads as emphasis when it appears. Everything else is a neutral.
+   Deep navy ground, panels one step lighter, and a single cyan to blue
+   gradient reserved for primary actions, progress and the closing panel.
+
+   `ink` is the strongest text colour and `paper` the page ground, so on this
+   dark theme ink is near white. Never use `bg-ink` for a surface.
    ========================================================================== */
 
 @theme {
   /* Surfaces */
-  --color-paper: #ffffff;
-  --color-paper-soft: #f6f9f7;
-  --color-paper-mute: #eaf0ec;
-
-  /* Brand ink: headings, primary buttons, dark bands */
-  --color-ink: #0a211a;
-  --color-ink-soft: #123a2c;
+  --color-paper: #061426;
+  --color-paper-soft: #0a1f38;
+  --color-paper-mute: #0b2a44;
 
   /* Text */
-  --color-body: #45564f;
-  --color-muted: #65776e;
-  --color-faint: #84968d;
+  --color-ink: #f8fbff;
+  --color-ink-soft: #d5e3f0;
+  --color-body: #a9bfd4;
+  --color-muted: #8ea6bd;
+  --color-faint: #6f8aa4;
 
   /* Hairlines */
-  --color-line: #e1e8e4;
-  --color-line-soft: #eef3f0;
+  --color-line: #143653;
+  --color-line-soft: #102b45;
 
-  /* Accent, used sparingly */
-  --color-signal: #0a7a55;
-  --color-signal-deep: #05553a;
-  --color-signal-wash: #e9f5ef;
+  /* Accent */
+  --color-signal: #22d3ee;
+  --color-signal-deep: #67e8f9;
+  --color-signal-wash: #0b2a44;
+
+  /* Gradient stops */
+  --color-grad-from: #06b6d4;
+  --color-grad-to: #2563eb;
 
   /* Support */
-  --color-amber: #a15c07;
-  --color-amber-wash: #fdf6ec;
-  --color-jade: #0a7a55;
-  --color-jade-wash: #e9f5ef;
-  --color-rose: #b4233a;
+  --color-amber: #fbbf24;
+  --color-amber-wash: #2a2413;
+  --color-jade: #34d399;
+  --color-jade-wash: #0b3038;
+  --color-rose: #fb7185;
 
-  --font-display: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -51,6 +55,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     overflow-x: clip;
     /* In-page anchors clear the fixed navbar */
@@ -73,10 +78,15 @@
   h3,
   h4 {
     @apply font-display text-ink;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.022em;
     line-height: 1.14;
     text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    font-weight: 800;
   }
 
   :focus-visible {
@@ -86,8 +96,8 @@
   }
 
   ::selection {
-    background: #cdeade;
-    color: var(--color-ink);
+    background: var(--color-grad-to);
+    color: #fff;
   }
 
   ::-webkit-scrollbar {
@@ -97,12 +107,12 @@
     background: var(--color-paper-soft);
   }
   ::-webkit-scrollbar-thumb {
-    background: #cdd9d3;
+    background: #1c4365;
     border: 2px solid var(--color-paper-soft);
     border-radius: 8px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #b1c0b8;
+    background: #2a5c86;
   }
 }
 
@@ -117,27 +127,12 @@
      -------------------------------------------------------------------------- */
 
   .shell {
-    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-7 lg:px-10;
+    @apply mx-auto w-full max-w-[1308px] px-5 sm:px-7 lg:px-10;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-display text-[0.72rem] font-semibold tracking-[0.14em] text-signal uppercase;
+    @apply block font-display text-[0.82rem] font-bold tracking-[0.02em] text-signal uppercase;
   }
-  .eyebrow::before {
-    content: '';
-    width: 18px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.55;
-    flex: none;
-  }
-  .eyebrow-plain::before {
-    display: none;
-  }
-  .eyebrow-onDark {
-    @apply text-white/70;
-  }
-
   .lede {
     @apply text-[1.02rem] leading-[1.68] text-body sm:text-[1.1rem];
     max-width: 62ch;
@@ -146,7 +141,7 @@
   /* Buttons ---------------------------------------------------------------- */
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-6 py-3 font-display text-[0.94rem] font-semibold whitespace-nowrap;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-transparent px-7 py-3 font-display text-[0.95rem] font-semibold whitespace-nowrap;
     transition:
       background-color 0.22s ease,
       border-color 0.22s ease,
@@ -155,45 +150,38 @@
       transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn-primary {
-    @apply bg-ink text-white;
-    box-shadow:
-      0 1px 2px rgba(10, 33, 26, 0.16),
-      0 8px 20px -10px rgba(10, 33, 26, 0.45);
+    color: #fff;
+    /* Painted under the transparent border, or the gradient repeats there. */
+    background: linear-gradient(90deg, var(--color-grad-from), var(--color-grad-to)) border-box;
   }
-  .btn-primary:hover {
-    @apply bg-ink-soft;
-    transform: translateY(-1px);
-    box-shadow:
-      0 2px 4px rgba(10, 33, 26, 0.16),
-      0 14px 28px -12px rgba(10, 33, 26, 0.5);
-  }
-  .btn-secondary {
-    @apply border-line bg-white text-ink;
-    box-shadow: 0 1px 2px rgba(10, 33, 26, 0.05);
-  }
-  .btn-secondary:hover {
-    border-color: #cbd8d1;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 6px rgba(10, 33, 26, 0.08);
+  .btn-secondary,
+  .btn-ghostDark {
+    @apply text-ink;
+    border-color: #1b4668;
+    background: #0b2239;
   }
   .btn-onDark {
-    @apply bg-white text-ink;
+    background: #fff;
+    color: #0b2239;
   }
-  .btn-onDark:hover {
-    @apply bg-paper-soft;
-    transform: translateY(-1px);
-  }
-  .btn-ghostDark {
-    border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.08);
-    @apply text-white;
-  }
-  .btn-ghostDark:hover {
-    border-color: rgba(255, 255, 255, 0.4);
-    background: rgba(255, 255, 255, 0.14);
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.9);
+    }
+    .btn-secondary:hover,
+    .btn-ghostDark:hover {
+      border-color: #2c6a98;
+      background: #0e2c49;
+    }
+    .btn-onDark:hover {
+      background: #e6f1fb;
+    }
   }
   .btn:active {
-    transform: translateY(0) scale(0.985);
+    transform: scale(0.97);
   }
   .btn-sm {
     @apply px-4 py-2 text-[0.86rem];
@@ -208,8 +196,7 @@
   /* Cards ------------------------------------------------------------------ */
 
   .card {
-    @apply rounded-xl border border-line bg-white;
-    box-shadow: 0 1px 2px rgba(10, 33, 26, 0.04);
+    @apply rounded-[20px] border border-line bg-paper-soft;
     transition:
       border-color 0.28s ease,
       box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -219,11 +206,9 @@
   /* Most cards are a single link filling the card. Keyboard users land on
      that link, so the card has to answer, not just the text inside it. */
   .card-hoverable:focus-within {
-    border-color: #d1ded6;
+    border-color: #245c86;
     transform: translateY(-3px);
-    box-shadow:
-      0 2px 4px rgba(10, 33, 26, 0.04),
-      0 18px 36px -20px rgba(10, 33, 26, 0.3);
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
   }
   .card-hoverable:focus-within {
     outline: 2px solid var(--color-signal);
@@ -248,24 +233,48 @@
     position: fixed;
     left: 1rem;
     top: 1rem;
-    @apply rounded-lg bg-ink px-5 py-3 font-display text-[0.92rem] font-semibold text-white;
-    box-shadow: 0 8px 24px -8px rgba(10, 33, 26, 0.5);
+    @apply rounded-lg bg-white px-5 py-3 font-display text-[0.92rem] font-semibold text-[#0b2239];
   }
 
-  /* Selects on the dark contact panel ------------------------------------- */
+  /* Fields on the white estimate form --------------------------------------- */
 
-  /* Left native, the arrow is drawn by the platform and lands anywhere from
-     dark grey on dark navy to a full light-grey button. This replaces it with
-     one chevron that matches the rest of the form. */
-  .field-dark {
+  .field {
+    @apply w-full rounded-xl border border-transparent bg-[#f1f5f9] px-4 py-3 text-[0.95rem] text-[#0b2239] transition-colors;
+    color-scheme: light;
+  }
+  .field::placeholder {
+    color: #5b6f86;
+  }
+  .field:focus {
+    @apply border-grad-to bg-white outline-none;
+  }
+  /* One chevron drawn by us, not whatever the platform supplies. */
+  select.field {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b6f86' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.85rem center;
-    padding-right: 2.4rem;
+    background-position: right 1rem center;
+    padding-right: 2.6rem;
   }
-  .field-dark::-ms-expand {
-    display: none;
+
+  /* Pill labels: the stack, phase windows, the hero badge */
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full border border-[#12405f] bg-paper-mute px-4 py-1.5 text-[0.8rem] font-medium text-[#a5f3fc];
+  }
+
+  /* Soft light behind the page, anchored to the document rather than the
+     viewport so it scrolls away with the section it belongs to. */
+  .glow-top {
+    background:
+      radial-gradient(560px 480px at 4% 3%, rgba(3, 105, 161, 0.62), transparent 72%),
+      radial-gradient(560px 460px at 98% 4%, rgba(20, 94, 110, 0.5), transparent 72%);
+  }
+  .glow-mid {
+    background: radial-gradient(closest-side, rgba(37, 52, 150, 0.4), transparent);
+  }
+  .glow-left {
+    background: radial-gradient(closest-side, rgba(15, 100, 115, 0.45), transparent);
   }
 
   /* Vertical rhythm ------------------------------------------------------- */
@@ -275,13 +284,18 @@
      screen, which stretched the home page to nearly twice its desktop
      height and left the content marooned between empty bands. */
   .section {
-    @apply py-14 sm:py-20 lg:py-28;
+    @apply py-12 sm:py-16 lg:py-20;
   }
   .section-lg {
-    @apply py-16 sm:py-24 lg:py-32;
+    @apply py-12 sm:py-16 lg:py-[4.5rem];
   }
   .section-tight {
     @apply py-11 sm:py-16 lg:py-20;
+  }
+
+  /* Home page sections share one ground, so they sit closer together. */
+  .section-home {
+    @apply py-7 sm:py-10 lg:py-[2.75rem];
   }
 
   /* The opening block of an inner page, clearing the fixed header. */
@@ -291,7 +305,7 @@
 
   /* Gap between a section heading and the grid or list beneath it. */
   .stack-top {
-    @apply mt-9 sm:mt-12 lg:mt-14;
+    @apply mt-6 sm:mt-9 lg:mt-10;
   }
 
   /* A hairline that fades out rather than butting into the container edge */
@@ -300,38 +314,11 @@
     background: linear-gradient(90deg, transparent, var(--color-line), transparent);
   }
 
-  /* Dark band used for stats and the closing CTA */
+  /* The gradient panel behind every closing call to action */
   .band-dark {
-    background: var(--color-ink);
+    background: linear-gradient(90deg, #075985, #1d4ed8);
     position: relative;
     overflow: hidden;
-  }
-  .band-dark::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(900px 420px at 15% -10%, rgba(16, 138, 98, 0.34), transparent 65%),
-      radial-gradient(700px 380px at 92% 110%, rgba(16, 138, 98, 0.17), transparent 62%);
-    pointer-events: none;
-  }
-
-  /* Faint engineering grid, masked so it never reads as a hard pattern */
-  .grid-faint {
-    background-image:
-      linear-gradient(var(--color-line-soft) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-line-soft) 1px, transparent 1px);
-    background-size: 68px 68px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 30%, transparent 78%);
-    mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 30%, transparent 78%);
-  }
-  .grid-faint-dark {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 68px 68px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 76%);
-    mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 76%);
   }
 
   /* --------------------------------------------------------------------------
@@ -368,7 +355,7 @@
   }
   .article-prose a {
     @apply text-signal underline underline-offset-[3px];
-    text-decoration-color: rgba(10, 122, 85, 0.35);
+    text-decoration-color: rgba(34, 211, 238, 0.4);
   }
   .article-prose a:hover {
     text-decoration-color: var(--color-signal);

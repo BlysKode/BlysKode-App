@@ -101,7 +101,7 @@ export default function HireDetail() {
                 {skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-md border border-line bg-white px-3 py-1.5 font-mono text-[0.8rem] text-body"
+                    className="rounded-md border border-line bg-paper-soft px-3 py-1.5 font-mono text-[0.8rem] text-body"
                   >
                     {skill}
                   </span>
@@ -179,7 +179,7 @@ export default function HireDetail() {
                 <li key={other.slug} data-reveal>
                   <Link
                     to={`/hire-developers/${other.slug}`}
-                    className="group flex h-full flex-col bg-white p-5 transition-colors hover:bg-paper-soft"
+                    className="group flex h-full flex-col bg-paper-soft p-5 transition-colors hover:bg-paper-mute"
                   >
                     <span className="flex items-start justify-between gap-3">
                       <span className="text-[0.92rem] font-semibold text-ink group-hover:text-signal">

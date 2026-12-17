@@ -2,116 +2,79 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { ArrowRight } from 'lucide-react'
-import ShipDemo from './demo/ShipDemo'
-import { EASE, prefersReducedMotion, splitWords } from '../lib/motion'
+import StatusCard from './demo/StatusCard'
+import { EASE, prefersReducedMotion } from '../lib/motion'
 
+// [value, label, shorter label for three columns on a phone]
 const PROOF = [
-  ['1 day', 'To a scoped estimate'],
-  ['Weekly', 'Working software, demoed'],
-  ['100%', 'Code and infrastructure you own'],
+  ['1 day', 'to a scoped estimate', 'scoped estimate'],
+  ['Weekly', 'working software, demoed', 'demoed software'],
+  ['100%', 'code you own', 'code you own'],
 ]
 
 export default function Hero() {
   const root = useRef(null)
-  const headline = useRef(null)
 
   useGSAP(
     () => {
       if (prefersReducedMotion()) return
-
-      const words = splitWords(headline.current)
-      const tl = gsap.timeline({ defaults: { ease: EASE } })
-
-      tl.from(words, { yPercent: 115, duration: 0.9, stagger: 0.035 }, 0.15)
-        .from('.hero-lift', { y: 18, opacity: 0, duration: 0.8, stagger: 0.09 }, 0.5)
-        .from('.hero-demo', { y: 28, opacity: 0, duration: 1 }, 0.55)
-        .from('.hero-proof', { y: 14, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.85)
-
-      // The copy drifts up a little faster than the page, so the fold has
-      // depth without anything moving far enough to be distracting.
-      gsap.to('.hero-parallax', {
-        yPercent: -9,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
+      gsap
+        .timeline({ defaults: { ease: EASE } })
+        .from('.hero-lift', { y: 18, opacity: 0, duration: 0.7, stagger: 0.07 }, 0.05)
+        .from('.hero-card', { y: 26, opacity: 0, duration: 0.9 }, 0.2)
     },
     { scope: root },
   )
 
   return (
-    <section ref={root} className="relative overflow-hidden pt-[104px] pb-14 sm:pt-[136px] sm:pb-20 lg:pt-[168px] lg:pb-28">
-      <div className="grid-faint pointer-events-none absolute inset-x-0 top-0 h-[760px]" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -top-40 -right-40 size-[640px] rounded-full bg-signal/[0.05] blur-[120px]"
-        aria-hidden="true"
-      />
+    <section ref={root} className="pt-[104px] pb-10 sm:pt-[128px] lg:pt-[140px] lg:pb-7">
+      <div className="shell grid items-center gap-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.96fr)] lg:gap-14">
+        <div>
+          <p className="hero-lift pill px-7">Software engineering partner</p>
 
-      <div className="shell relative">
-        <div className="hero-parallax grid items-center gap-11 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-16">
-          {/* Copy */}
-          <div>
-            <p className="hero-lift eyebrow">Software engineering partner</p>
+          <h1 className="hero-lift mt-4 text-[2.35rem] leading-[1.1] tracking-[-0.03em] sm:mt-5 sm:text-[3.4rem] xl:text-[4rem]">
+            Custom software, <span className="lg:block">shipped weekly.</span>
+          </h1>
 
-            <h1
-              ref={headline}
-              className="mt-5 max-w-[16ch] text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.035em] sm:mt-6 sm:text-[3.4rem] lg:text-[3.9rem]"
+          <p className="hero-lift mt-4 max-w-[36em] text-[1.02rem] leading-[1.5] text-body sm:mt-5 sm:text-[1.15rem]">
+            <span className="hidden sm:inline">
+              The engineering team founders bring in when a product has to exist.{' '}
+            </span>
+            Web, mobile, AI and cloud, built in increments you can see running from the first week.
+          </p>
+
+          <div className="hero-lift mt-6 grid gap-3 sm:mt-7 sm:flex sm:gap-5">
+            <Link to="/contact" className="btn btn-primary sm:px-9">
+              Get a scoped estimate
+            </Link>
+            <a
+              href="https://calendly.com/blyskode/30min"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-secondary sm:px-9"
             >
-              Custom software, shipped weekly.
-            </h1>
-
-            <p className="hero-lift lede mt-5 sm:mt-6">
-              Blyskode is the engineering team founders bring in when a product has to exist.
-              Web, mobile, AI and cloud, designed and built in increments you can see running
-              from the first week.
-            </p>
-
-            <div className="hero-lift mt-8 flex flex-wrap gap-3 sm:mt-9">
-              <Link to="/contact" className="btn btn-primary">
-                Start a project
-                <ArrowRight size={16} className="arrow" />
-              </Link>
-              <Link to="/portfolio" className="btn btn-secondary">
-                See the work
-              </Link>
-            </div>
-
-            <p className="hero-lift mt-5 text-[0.87rem] text-muted">
-              Tell us what you need and you get a scope, a timeline and an honest estimate
-              within one business day.
-            </p>
-
-            {/* Stacked as label-beside-value on narrow screens: three columns
-                at 390px leaves a word like "infrastructure" nowhere to go. */}
-            <dl className="stack-top grid max-w-lg gap-x-6 gap-y-3.5 border-t border-line pt-7 sm:grid-cols-3">
-              {PROOF.map(([value, label]) => (
-                <div key={label} className="hero-proof flex items-baseline gap-3 sm:block">
-                  <dt className="sr-only">{label}</dt>
-                  <dd className="contents sm:block">
-                    <span className="w-20 shrink-0 font-display text-[1.45rem] font-semibold text-ink sm:w-auto">
-                      {value}
-                    </span>
-                    <span className="text-[0.85rem] leading-snug text-muted sm:mt-1 sm:block sm:text-[0.8rem]">
-                      {label}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+              Book a 30 minute call
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
 
-          {/* Proof, running */}
-          <div className="hero-demo lg:pl-4">
-            <ShipDemo />
-            <p className="mt-4 text-center text-[0.8rem] text-muted lg:text-left">
-              Our own delivery pipeline. Every project we run gets one.
-            </p>
-          </div>
+          <dl className="hero-lift mt-7 grid grid-cols-3 gap-4 sm:mt-9 sm:flex sm:gap-9">
+            {PROOF.map(([value, label, short]) => (
+              <div key={value} className="flex flex-col-reverse justify-end">
+                <dt className="mt-0.5 text-[0.75rem] leading-snug text-muted sm:text-[0.85rem]">
+                  <span className="sm:hidden">{short}</span>
+                  <span className="hidden sm:inline">{label}</span>
+                </dt>
+                <dd className="text-[1.3rem] leading-tight font-bold text-signal-deep sm:text-[1.7rem]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="hero-card">
+          <StatusCard />
         </div>
       </div>
     </section>

@@ -102,12 +102,12 @@ export default function ServicesOverview() {
               Scoped engagements when you know exactly what you need building.
             </p>
 
-            <ul className="stack-top grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="stack-top grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {SPECIALIZED_LIST.map(({ slug, icon: Icon, title, tagline }) => (
                 <li key={slug} data-reveal>
                   <Link
                     to={`/services/${slug}`}
-                    className="group flex h-full flex-col bg-white p-6 transition-colors hover:bg-paper-soft"
+                    className="group flex h-full flex-col bg-paper-soft p-6 transition-colors hover:bg-paper-mute"
                   >
                     <span className="flex items-start justify-between gap-3">
                       <Icon size={20} strokeWidth={1.8} className="text-signal" />
@@ -135,7 +135,7 @@ export default function ServicesOverview() {
               The work that decides whether a good product finds anyone.
             </p>
 
-            <div className="stack-top grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="stack-top grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
               {ADDITIONAL.map(({ icon: Icon, title, desc }) => (
                 <div key={title} data-reveal>
                   <Icon size={20} strokeWidth={1.8} className="text-signal" />
