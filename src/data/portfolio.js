@@ -6,6 +6,9 @@ export const PROJECTS = [
     slug: 'event-driven-serverless-fraud-detection',
     kind: 'case-study',
     title: 'Event-Driven Serverless Fraud Detection System',
+    seoTitle: 'Serverless Fraud Detection Case Study',
+    seoDescription:
+      'Case study: a serverless, event driven fraud detection platform scoring financial transactions in milliseconds across AWS and Azure with ML inference.',
     tagline: 'Real-time, multi-cloud fraud detection on a serverless, event-driven architecture.',
     summary:
       'A serverless platform that ingests financial transaction events in real time, runs ML inference across AWS and Azure, and flags fraud in milliseconds, with end-to-end encryption and full audit trails.',
@@ -28,6 +31,8 @@ export const PROJECTS = [
     slug: 'web-development-wordpress',
     kind: 'sites',
     title: 'Web Development & WordPress',
+    seoDescription:
+      'Live WordPress, Elementor and WooCommerce websites designed and built by Blyskode for ecommerce, finance, healthcare and agency businesses in the US and UK.',
     tagline: 'Custom WordPress, Elementor, and WooCommerce websites.',
     summary:
       'A selection of live websites we have designed and built with WordPress, Elementor, and WooCommerce, across e-commerce, finance, healthcare, moving, and agency businesses in the US and UK.',
@@ -53,6 +58,8 @@ export const PROJECTS = [
     slug: 'seo-digital-marketing',
     kind: 'gallery',
     title: 'SEO & Digital Marketing',
+    seoDescription:
+      'SEO and paid campaigns that grow organic traffic and local visibility, measured in Google Search Console, Google Business Profile and ad platforms.',
     tagline: 'Real ranking growth, local visibility, and ad-campaign results.',
     summary:
       'Search engine optimization and paid campaigns that grow organic traffic, local visibility, and reach, with results measured in Google Search Console, Google Business Profile, and the ad platforms.',

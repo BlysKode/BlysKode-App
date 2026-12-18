@@ -52,7 +52,7 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10)
 const lastmodFor = (p) => {
   if (p.startsWith('/blog/')) {
     const post = POST_BY_SLUG[p.replace('/blog/', '')]
-    if (post?.date) return post.date
+    if (post?.date) return post.updated || post.date
   }
   return BUILD_DATE
 }
@@ -65,6 +65,31 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
 )
 console.log(`Generated sitemap.xml with ${ROUTES.length} URLs`)
+
+// RSS feed for the blog, generated from the same post metadata.
+const { POSTS } = await importLocal('src/data/posts.js')
+const xmlEsc = (t) =>
+  String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const rssItems = POSTS.map((post) => {
+  const link = `${SITE}/blog/${post.slug}`
+  const pubDate = new Date(`${post.date}T09:00:00Z`).toUTCString()
+  return [
+    '  <item>',
+    `    <title>${xmlEsc(post.title)}</title>`,
+    `    <link>${link}</link>`,
+    `    <guid isPermaLink="true">${link}</guid>`,
+    `    <pubDate>${pubDate}</pubDate>`,
+    `    <description>${xmlEsc(post.excerpt)}</description>`,
+    ...post.tags.map((t) => `    <category>${xmlEsc(t)}</category>`),
+    '  </item>',
+  ].join('\n')
+}).join('\n')
+writeFileSync(
+  resolve(root, 'dist/rss.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n  <title>Blyskode Blog</title>\n  <link>${SITE}/blog</link>\n  <description>Software, AI and cloud development guides from the Blyskode team.</description>\n  <language>en-us</language>\n${rssItems}\n</channel></rss>\n`,
+)
+console.log(`Generated rss.xml with ${POSTS.length} posts`)
+
 
 // Clean up the SSR build output
 const { rmSync } = await import('node:fs')

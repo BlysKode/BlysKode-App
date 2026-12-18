@@ -16,6 +16,9 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Claude-Web
 Allow: /
 
@@ -44,6 +47,54 @@ User-agent: cohere-ai
 Allow: /
 
 User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: QwenBot
+Allow: /
+
+User-agent: Qwen-User
+Allow: /
+
+User-agent: TongyiBot
+Allow: /
+
+User-agent: KimiBot
+Allow: /
+
+User-agent: Kimi-SearchBot
+Allow: /
+
+User-agent: Kimi-User
+Allow: /
+
+User-agent: MoonshotBot
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: GrokBot
 Allow: /
 
 Sitemap: https://blyskode.com/sitemap.xml

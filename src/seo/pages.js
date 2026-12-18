@@ -40,12 +40,12 @@ const STATIC_PAGES = {
   '/services/mobile-app-development': {
     title: 'Mobile App Development Services | Blyskode',
     description:
-      'Blyskode builds native and cross-platform iOS and Android apps with React Native and Flutter, from MVP to App Store launch. Hire dedicated mobile app developers or a full app development team.',
+      'Blyskode builds native and cross platform iOS and Android apps with React Native and Flutter, from MVP to App Store launch, with a dedicated app team.',
   },
   '/services/custom-software-development': {
     title: 'Custom Software Development Services | Blyskode',
     description:
-      'Blyskode provides bespoke software development services: custom software and SaaS products, from MVP development to enterprise platforms, built around your exact business workflows.',
+      'Bespoke software development services from Blyskode: custom software and SaaS products, from MVP to enterprise platforms, built around your workflows.',
   },
   '/services/quality-assurance': {
     title: 'QA & Software Testing Services | Blyskode',
@@ -80,12 +80,12 @@ const STATIC_PAGES = {
   '/services/digital-marketing': {
     title: 'Digital Marketing Services: SEO, AEO & Paid | Blyskode',
     description:
-      'Blyskode runs data-backed digital marketing: SEO, AEO and GEO for AI search, Google and Meta ads, social, email, and LinkedIn lead generation. No long-term contracts.',
+      'Data backed digital marketing from Blyskode: SEO, AEO and GEO for AI search, Google and Meta ads, social, email and LinkedIn leads. No long term contracts.',
   },
   '/about': {
     title: 'About Blyskode | US-Based Software Development Company',
     description:
-      'Blyskode is a US-based software development company headquartered in Brooklyn, New York, serving startups, SaaS companies, and enterprises across the US, UK, Europe, Australia, and worldwide.',
+      'Blyskode is a US based software development company in Brooklyn, New York, serving startups, SaaS companies and enterprises in the US, UK, Europe and Australia.',
   },
   '/hire-developers': {
     title: 'Hire Dedicated Developers | Blyskode',
@@ -127,7 +127,11 @@ export const PAGES = {
   ...Object.fromEntries(
     POSTS.map((p) => [
       `/blog/${p.slug}`,
-      { title: `${p.title} | Blyskode`, description: p.description },
+      {
+        title: `${p.seoTitle || p.title} | Blyskode`,
+        description: p.description,
+        image: p.image,
+      },
     ]),
   ),
   ...Object.fromEntries(
@@ -135,7 +139,7 @@ export const PAGES = {
       `/hire-developers/${r.slug}`,
       {
         title: `Hire ${r.role} | Blyskode`,
-        description: `Hire dedicated ${r.role.toLowerCase()} from Blyskode. ${r.tagline} Vetted talent, fast onboarding, and flexible engagement.`,
+        description: `Hire dedicated ${r.role.toLowerCase()} from Blyskode. Vetted developers, fast onboarding and flexible monthly scaling for your team.`,
       },
     ]),
   ),
@@ -143,8 +147,8 @@ export const PAGES = {
     PROJECTS.map((p) => [
       `/portfolio/${p.slug}`,
       {
-        title: `${p.title}${p.kind === 'case-study' ? ': Case Study' : ''} | Blyskode`,
-        description: p.summary,
+        title: `${p.seoTitle || p.title}${p.kind === 'case-study' && !p.seoTitle ? ': Case Study' : ''} | Blyskode`,
+        description: p.seoDescription || p.summary,
         image: p.ogImage,
       },
     ]),
@@ -200,6 +204,13 @@ const ORG = {
     'https://www.crunchbase.com/organization/blyskode',
     'https://clutch.co/profile/blyskode',
     'https://themanifest.com/company/blyskode',
+    'https://github.com/BlysKode',
+    'https://www.instagram.com/blyskode/',
+    'https://www.facebook.com/blyskode',
+    'https://x.com/Blyskode',
+    'https://www.youtube.com/@blyskode',
+    'https://www.tiktok.com/@blyskode',
+    'https://www.threads.com/@blyskode',
   ],
   // Who founded the company is still true and still worth declaring for
   // search, but the portraits are no longer shown anywhere on the site, so
@@ -519,14 +530,33 @@ function pageNodes(path) {
             headline: post.title,
             description: post.description,
             url: canonical,
-            image: OG_IMAGE,
+            image: post.image ? `${SITE}${post.image}` : OG_IMAGE,
             datePublished: post.date,
-            dateModified: post.date,
-            author: { '@id': `${SITE}/#organization` },
+            dateModified: post.updated || post.date,
+            author: {
+              '@type': 'Organization',
+              name: post.author,
+              url: `${SITE}/about`,
+            },
             publisher: { '@id': `${SITE}/#organization` },
             mainEntityOfPage: canonical,
+            articleSection: post.tags[0],
             keywords: post.tags.join(', '),
+            inLanguage: 'en-US',
           },
+          ...(post.faqs?.length
+            ? [
+                {
+                  '@type': 'FAQPage',
+                  '@id': `${canonical}#faq`,
+                  mainEntity: post.faqs.map(([q, a]) => ({
+                    '@type': 'Question',
+                    name: q,
+                    acceptedAnswer: { '@type': 'Answer', text: a },
+                  })),
+                },
+              ]
+            : []),
           breadcrumb([
             { name: 'Home', path: '/' },
             { name: 'Blog', path: '/blog' },
@@ -582,13 +612,29 @@ export function buildHead(path) {
   const canonical = `${SITE}${path === '/' ? '/' : path}`
   const graph = { '@context': 'https://schema.org', '@graph': [ORG, WEBSITE, NAV, ...pageNodes(path)] }
   const ogImage = meta.image ? `${SITE}${meta.image}` : OG_IMAGE
+  const post = path.startsWith('/blog/') ? POST_BY_SLUG[path.replace('/blog/', '')] : null
 
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `<meta name="keywords" content="${esc(
+      post
+        ? [...post.tags, 'Blyskode', 'custom software development', 'AI automation'].join(', ')
+        : 'Blyskode, custom software development, AI automation, AI receptionist, mobile app development, SaaS development, cloud and DevOps, hire dedicated developers, SEO, GEO, AEO',
+    )}" />`,
     `<link rel="canonical" href="${canonical}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<link rel="alternate" type="application/rss+xml" title="Blyskode Blog" href="${SITE}/rss.xml" />`,
+    `<meta property="og:type" content="${post ? 'article' : 'website'}" />`,
+    ...(post
+      ? [
+          `<meta property="article:published_time" content="${post.date}" />`,
+          `<meta property="article:modified_time" content="${post.updated || post.date}" />`,
+          `<meta property="article:author" content="${esc(post.author)}" />`,
+          `<meta property="article:section" content="${esc(post.tags[0])}" />`,
+          ...post.tags.map((t) => `<meta property="article:tag" content="${esc(t)}" />`),
+        ]
+      : []),
     `<meta property="og:site_name" content="Blyskode" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
@@ -596,11 +642,13 @@ export function buildHead(path) {
     `<meta property="og:image" content="${ogImage}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(meta.title)}" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${ogImage}" />`,
+    `<meta name="twitter:image:alt" content="${esc(meta.title)}" />`,
     `<script type="application/ld+json">${JSON.stringify(graph)}</script>`,
   ].join('\n    ')
 }

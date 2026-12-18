@@ -3,10 +3,74 @@
 
 export const POSTS = [
   {
+    slug: 'ai-receptionist-for-home-service-companies',
+    title: 'AI Receptionist for Home Service Companies: Stop Losing Jobs to Missed Calls',
+    seoTitle: 'AI Receptionist for HVAC and Plumbing Companies',
+    description:
+      'An AI receptionist answers missed calls, books HVAC and plumbing jobs and escalates emergencies. What home service companies should set up first.',
+    excerpt:
+      'A missed call during a breakdown is rarely a voicemail. It is a booked job for the next company. Here is what an AI receptionist does for HVAC, plumbing and other home service shops, and what to set up first.',
+    date: '2026-12-18',
+    updated: '2026-12-18',
+    dateLabel: 'December 18, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Home Services'],
+    readMins: 7,
+    faqs: [
+      ['What does an AI receptionist do for a home service company?', 'It answers missed, overflow and after hours calls, books routine jobs into your schedule, escalates emergencies to the on call technician, and sends your team a summary of every call.'],
+      ['Should an HVAC or plumbing company use the AI built into Jobber, Housecall Pro or ServiceTitan?', 'Test the built in tool first, because booking into your existing schedule is the hard part. A custom setup earns its cost when routing, emergency rules or integrations do not fit the template.'],
+      ['What should a home service company automate first?', 'Missed call text back, then after hours answering, emergency triage rules, schedule integration and estimate follow up, in that order.'],
+      ['How do you know an AI receptionist is paying for itself?', 'Compare missed calls, booked jobs from after hours calls and recovered estimates before and after launch, using your own average job value.'],
+    ],
+  },
+  {
+    slug: 'dental-appointment-reminder-automation',
+    title: 'Dental Appointment Reminder Automation: Cut No Shows and Fill Open Slots',
+    seoTitle: 'Dental Appointment Reminder Automation Guide',
+    description:
+      'Dental appointment reminder automation cuts no shows with text confirmations, online booking, recall messages and waitlist filling. A practical setup order.',
+    excerpt:
+      'An empty chair costs the full value of the appointment. Here is how dental practices automate reminders, confirmations, recall and waitlist filling, in the order that pays back fastest.',
+    date: '2026-12-18',
+    updated: '2026-12-18',
+    dateLabel: 'December 18, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Dental Practices'],
+    readMins: 7,
+    faqs: [
+      ['How does dental appointment reminder automation reduce no shows?', 'It sends timed text and email confirmations before the visit, lets patients confirm or reschedule in one tap, and fills cancelled slots from a waitlist, so fewer appointments are simply forgotten.'],
+      ['What should a dental practice automate first?', 'Reminders and confirmations first, then online booking for routine visits, recall messages, waitlist filling and after hours AI phone coverage.'],
+      ['What privacy checks matter for dental automation?', 'A signed Business Associate Agreement from any vendor handling patient information, minimal clinical detail in messages, text opt in and opt out, and fast human handoff for clinical questions.'],
+      ['How do you measure dental reminder automation?', 'Track the no show rate, confirmation rate, refilled cancellations, front desk hours saved and recall appointments booked.'],
+    ],
+  },
+  {
+    slug: 'ai-search-optimization-geo-aeo',
+    title: 'AI Search Optimization: How GEO and AEO Get Your Business Cited by ChatGPT',
+    seoTitle: 'AI Search Optimization: GEO and AEO Guide',
+    description:
+      'AI search optimization, also called GEO or AEO, helps ChatGPT, Perplexity and Google AI Overviews cite your business. Here is the practical playbook.',
+    excerpt:
+      'Buyers now ask ChatGPT and Perplexity who to hire. AI search optimization, or GEO and AEO, is how your business becomes the answer they cite. Here is what to fix first.',
+    date: '2026-12-18',
+    updated: '2026-12-18',
+    dateLabel: 'December 18, 2026',
+    author: 'Blyskode Team',
+    tags: ['SEO', 'AI Search'],
+    readMins: 7,
+    faqs: [
+      ['What is AI search optimization?', 'AI search optimization, also called GEO or AEO, is making your business easy for ChatGPT, Perplexity, Gemini and Google AI Overviews to find, understand and cite inside their answers.'],
+      ['Does GEO replace SEO?', 'No. Crawlable pages, clear content, expertise and trust decide both. GEO changes the unit of competition from a list of links to passages cited inside an AI answer.'],
+      ['What should a business fix first for AI search?', 'Allow AI crawlers in robots.txt, render content without JavaScript, answer buyer questions directly near the top of key pages, add FAQ and schema markup, and publish an llms.txt file.'],
+      ['How do you measure AI search visibility?', 'Run monthly citation checks on your top buyer questions across AI engines, track AI referral traffic in analytics, watch branded search and log AI answers as a lead source.'],
+    ],
+  },
+  {
     slug: 'how-to-hire-wordpress-developers',
     title: 'How to Hire WordPress Developers in 2026: Costs, Where to Find Them & What to Check',
+    seoTitle: 'How to Hire WordPress Developers in 2026',
     description:
-      'How to hire WordPress developers in 2026: what they do, where to find them, freelancer vs agency vs dedicated, real costs, what to vet (speed, security, WooCommerce), and a step-by-step guide.',
+      'How to hire WordPress developers in 2026: where to find them, freelancer vs agency, real costs, and what to vet for speed, security and WooCommerce.',
     excerpt:
       'A slow or insecure WordPress site costs you leads. Here is a 2026 guide to hiring WordPress developers: where to find them, the costs, what to check, and how to make the right hire.',
     date: '2026-09-18',
@@ -18,8 +82,9 @@ export const POSTS = [
   {
     slug: 'how-to-hire-mobile-app-developers',
     title: 'How to Hire Mobile App Developers in 2026: Costs, Models & Where to Find Them',
+    seoTitle: 'How to Hire Mobile App Developers in 2026',
     description:
-      'How to hire mobile app developers in 2026: where to find them, freelancer vs agency vs dedicated team, real costs, native vs cross-platform, what to vet, and a step-by-step hiring guide.',
+      'How to hire mobile app developers in 2026: where to find them, freelancer vs agency vs dedicated team, real costs, native vs cross platform, and what to vet.',
     excerpt:
       'Hiring the wrong app developer costs you twice. Here is a 2026 guide to where to hire mobile app developers, the models and costs, what to vet, and how to make the right hire.',
     date: '2026-09-17',
@@ -31,8 +96,9 @@ export const POSTS = [
   {
     slug: 'how-much-does-a-website-cost',
     title: 'How Much Does a Website Cost in 2026? A Clear Breakdown',
+    seoTitle: 'How Much Does a Website Cost in 2026?',
     description:
-      'How much does a website cost in 2026? A clear breakdown by type (small business, custom, WordPress, e-commerce, web app), what drives the price, ongoing costs, and how to get the best value.',
+      'How much does a website cost in 2026? A clear breakdown by type, what drives the price, the ongoing costs people forget, and how to get the best value.',
     excerpt:
       'A website can cost anywhere from $1,000 to $50,000+. Here is a clear 2026 breakdown by type of site, what actually drives the price, the ongoing costs people forget, and how to get the best value.',
     date: '2026-09-02',
@@ -44,8 +110,9 @@ export const POSTS = [
   {
     slug: 'how-to-hire-a-software-development-company',
     title: 'How to Hire a Software Development Company in 2026: A Buyer’s Checklist',
+    seoTitle: 'How to Hire a Software Development Company',
     description:
-      'A practical 2026 checklist for hiring a software development company: how to scope your project, pick an engagement model, vet a firm, spot red flags, and the questions to ask.',
+      'A practical 2026 checklist for hiring a software development company: scope your project, pick an engagement model, vet a firm and spot red flags.',
     excerpt:
       'Hiring the wrong software company is expensive. Here is a practical 2026 checklist: how to scope the work, choose an engagement model, vet a firm, and the exact questions to ask.',
     date: '2026-08-06',
@@ -57,6 +124,7 @@ export const POSTS = [
   {
     slug: 'cost-to-build-a-saas-mvp',
     title: 'How Much Does It Cost to Build a SaaS MVP in 2026?',
+    seoTitle: 'Cost to Build a SaaS MVP in 2026',
     description:
       'A clear 2026 breakdown of SaaS MVP development costs by complexity, what actually drives the price, realistic timelines, and practical ways to launch for less.',
     excerpt:
@@ -70,8 +138,9 @@ export const POSTS = [
   {
     slug: 'offshore-vs-us-software-development',
     title: 'Offshore vs US Software Development: What US Startups Should Know',
+    seoTitle: 'Offshore vs US Software Development',
     description:
-      'Offshore, nearshore, or US-based development? A clear 2026 guide to the real trade-offs in cost, communication, quality, and risk, and how to choose the right model for your startup.',
+      'Offshore, nearshore or US based development? The real trade offs in cost, communication, quality and risk, and how US startups should choose in 2026.',
     excerpt:
       'Offshore development can fund three developers for the price of one, but the real trade-off is not just cost. Here is what US startups should weigh before deciding in 2026.',
     date: '2026-08-04',
@@ -83,8 +152,9 @@ export const POSTS = [
   {
     slug: 'staff-augmentation-vs-outsourcing',
     title: 'Staff Augmentation vs Outsourcing: Which to Choose in 2026?',
+    seoTitle: 'Staff Augmentation vs Outsourcing in 2026',
     description:
-      'A clear comparison of staff augmentation and software outsourcing in 2026: the real difference, cost, control, and exactly when to choose each model for your project.',
+      'Staff augmentation vs software outsourcing in 2026: the real difference in cost and control, and exactly when to choose each model for your project.',
     excerpt:
       'Staff augmentation vs outsourcing comes down to control vs ownership. Here is a clear 2026 guide to the difference, the trade-offs, and when to choose each.',
     date: '2026-07-27',
@@ -96,8 +166,9 @@ export const POSTS = [
   {
     slug: 'react-native-vs-flutter',
     title: 'React Native vs Flutter: Which Should You Choose in 2026?',
+    seoTitle: 'React Native vs Flutter in 2026',
     description:
-      'A clear, up-to-date comparison of React Native and Flutter in 2026: performance, UI, developer talent, cost, and exactly when to choose each for your mobile app.',
+      'React Native vs Flutter in 2026: performance, UI, developer talent and cost compared, and exactly when to choose each for your mobile app.',
     excerpt:
       'React Native and Flutter power most cross-platform apps. Here is a clear 2026 comparison of performance, UI, talent, and cost, and exactly when to choose each.',
     date: '2026-07-27',
@@ -109,8 +180,9 @@ export const POSTS = [
   {
     slug: 'what-is-full-stack-development',
     title: 'What Is Full Stack Development? A 2026 Guide for Businesses',
+    seoTitle: 'What Is Full Stack Development in 2026?',
     description:
-      'A plain-English guide to full stack development in 2026: what it means, the layers of a modern web app, popular tech stacks, and how to choose the right one for your project.',
+      'What full stack development means in 2026, the layers of a modern web app, popular tech stacks, and how to choose the right one for your project.',
     excerpt:
       'A plain-English guide to full stack development: what it means, the layers of a modern web app, the popular 2026 stacks, and how to choose the right one for your project.',
     date: '2026-07-22',
@@ -122,8 +194,9 @@ export const POSTS = [
   {
     slug: 'reduce-cloud-costs',
     title: 'How to Reduce Your Cloud Bill: A 2026 Cost Optimization Guide',
+    seoTitle: 'How to Reduce Your Cloud Bill in 2026',
     description:
-      'Nearly a third of cloud spend is wasted. Here are the practical tactics that cut AWS, Azure, and GCP bills in 2026, from rightsizing to commitment discounts, without hurting performance.',
+      'Practical tactics that cut AWS, Azure and GCP bills in 2026, from rightsizing to commitment discounts, without hurting performance or reliability.',
     excerpt:
       'Nearly a third of cloud spend is wasted. Here are the practical tactics that cut AWS, Azure, and GCP bills in 2026 without hurting performance or reliability.',
     date: '2026-07-21',
@@ -135,8 +208,9 @@ export const POSTS = [
   {
     slug: 'cost-to-build-a-mobile-app',
     title: 'How Much Does It Cost to Build a Mobile App in 2026?',
+    seoTitle: 'Cost to Build a Mobile App in 2026',
     description:
-      'A clear breakdown of mobile app development costs in 2026 by complexity, the factors that drive the price, and practical ways to build for less without cutting corners.',
+      'Mobile app development costs in 2026 by complexity, the factors that drive the price, and practical ways to build for less without cutting corners.',
     excerpt:
       'App costs range from a few thousand to several hundred thousand dollars. Here is a clear 2026 breakdown by complexity, what actually drives the price, and how to build for less.',
     date: '2026-07-21',
@@ -148,6 +222,7 @@ export const POSTS = [
   {
     slug: 'ai-automation-for-small-business',
     title: 'AI Automation for Small Business: A Practical 2026 Guide',
+    seoTitle: 'AI Automation for Small Business in 2026',
     description:
       'What AI automation is, the workflows that pay off first, real ROI numbers, and a step-by-step way for small businesses to get started in 2026.',
     excerpt:

@@ -15,8 +15,14 @@ import OffshoreVsUs from '../content/offshore-vs-us-software-development.jsx'
 import WebsiteCost from '../content/how-much-does-a-website-cost.jsx'
 import HireMobileDevs from '../content/how-to-hire-mobile-app-developers.jsx'
 import HireWpDevs from '../content/how-to-hire-wordpress-developers.jsx'
+import AiReceptionist from '../content/ai-receptionist-for-home-service-companies.jsx'
+import DentalReminders from '../content/dental-appointment-reminder-automation.jsx'
+import AiSearch from '../content/ai-search-optimization-geo-aeo.jsx'
 
 const BODIES = {
+  'ai-receptionist-for-home-service-companies': AiReceptionist,
+  'dental-appointment-reminder-automation': DentalReminders,
+  'ai-search-optimization-geo-aeo': AiSearch,
   'how-to-hire-wordpress-developers': HireWpDevs,
   'how-to-hire-mobile-app-developers': HireMobileDevs,
   'how-much-does-a-website-cost': WebsiteCost,
@@ -37,7 +43,14 @@ export default function BlogPost() {
   const Body = BODIES[slug]
   if (!post || !Body) return <Navigate to="/blog" replace />
 
-  const more = POSTS.filter((p) => p.slug !== slug).slice(0, 3)
+  const more = POSTS.filter((p) => p.slug !== slug)
+    .map((p) => ({
+      post: p,
+      score: p.tags.filter((t) => post.tags.includes(t)).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ post: p }) => p)
 
   return (
     <>
@@ -69,6 +82,9 @@ export default function BlogPost() {
             </p>
             <p className="mt-7 font-mono text-[0.78rem] text-muted">
               {post.author} · {post.dateLabel} · {post.readMins} min read
+              {post.updated && post.updated !== post.date
+                ? ` · Updated ${post.updated}`
+                : ''}
             </p>
           </div>
         </header>
@@ -77,6 +93,18 @@ export default function BlogPost() {
           <div className="article-prose">
             <Body />
           </div>
+
+          {post.faqs?.length > 0 && (
+            <section className="article-prose mt-14 border-t border-line pt-10">
+              <h2>Frequently asked questions</h2>
+              {post.faqs.map(([q, a]) => (
+                <div key={q}>
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </div>
+              ))}
+            </section>
+          )}
 
           <div className="mt-14 flex items-center justify-between border-t border-line pt-8">
             <Link
