@@ -8,7 +8,6 @@ const MODES = [
   {
     key: 'reception',
     tab: 'AI receptionist',
-    label: 'MODE / 01',
     color: 0x00c2e8,
     accent: '#00c2e8',
     copy: (
@@ -39,7 +38,6 @@ const MODES = [
   {
     key: 'mvp',
     tab: 'MVP that launches',
-    label: 'MODE / 02',
     color: 0x8b7cff,
     accent: '#8b7cff',
     copy: (
@@ -70,7 +68,6 @@ const MODES = [
   {
     key: 'cloud',
     tab: 'Cloud & DevOps',
-    label: 'MODE / 03',
     color: 0xc8f04a,
     accent: '#c8f04a',
     copy: (
@@ -101,7 +98,6 @@ const MODES = [
   {
     key: 'product',
     tab: 'Custom product',
-    label: 'MODE / 04',
     color: 0xff5c39,
     accent: '#ff5c39',
     copy: (
@@ -204,7 +200,6 @@ export default function HomeHero() {
               onClick={() => setIndex(i)}
               onKeyDown={onKeyDown}
             >
-              <i>{String(i + 1).padStart(2, '0')}</i>
               {mode.tab}
             </button>
           ))}
@@ -287,18 +282,14 @@ export default function HomeHero() {
           </div>
 
           <Orbit3D accent={m.color}>
-            <div className="t-top">
-              <span>BLYSKODE® · IN 3D</span>
-              <span>{m.label}</span>
-            </div>
             <div className="t-bot">
               <p>{m.tileTitle}</p>
               <p>{m.tileCopy}</p>
             </div>
-            <div className="drag-hint">DRAG TO ROTATE ⟳</div>
+            <div className="drag-hint">Drag to rotate</div>
           </Orbit3D>
         </div>
-        <p className="stage-note">↳ Example workspace, for illustration. Yours is built around how your team works.</p>
+        <p className="stage-note">The workspace above is an illustration. Yours is built around how your team already works.</p>
       </div>
     </header>
   )

@@ -146,7 +146,7 @@ export default function HireDetail() {
               </div>
               {related?.length > 0 && (
                 <div data-reveal className="mt-10">
-                  <h3 className="font-mono text-[0.75rem] tracking-[0.14em] text-muted uppercase">
+                  <h3 className="text-[0.95rem] font-semibold text-ink-soft">
                     Related reading
                   </h3>
                   <ul className="mt-3 space-y-2">

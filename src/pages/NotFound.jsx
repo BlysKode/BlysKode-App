@@ -12,8 +12,8 @@ export default function NotFound() {
   return (
     <section className="grid min-h-svh place-items-center px-5 py-32">
       <div className="w-full max-w-lg">
-        <p className="font-mono text-[0.78rem] font-semibold tracking-[0.14em] text-signal uppercase">
-          404
+        <p className="text-[14px] font-semibold text-signal">
+          Error 404
         </p>
         <h1 className="mt-4 text-[2rem] sm:text-[2.4rem]">This page is not here.</h1>
         <p className="mt-4 text-[1rem] leading-relaxed text-body">

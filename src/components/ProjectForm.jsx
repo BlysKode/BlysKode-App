@@ -215,7 +215,7 @@ export default function ProjectForm() {
             ['Country', form.country],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="font-mono text-[12px] tracking-[0.06em] text-faint uppercase">{k}</dt>
+              <dt className="text-[13px] text-faint">{k}</dt>
               <dd className="mt-0.5 text-ink-soft">{v}</dd>
             </div>
           ))}
@@ -233,7 +233,7 @@ export default function ProjectForm() {
     <form ref={top} onSubmit={handleSubmit} className="card relative self-start p-5 sm:p-7" style={{ scrollMarginTop: 80 }}>
       <div className="flex items-baseline justify-between gap-4">
         <p className="text-[18px] leading-snug font-bold text-ink sm:text-[20px]">Your project brief</p>
-        <p className="shrink-0 font-mono text-[12px] tracking-[0.06em] whitespace-nowrap text-faint">STEP {step} / 2</p>
+        <p className="shrink-0 text-[13px] whitespace-nowrap text-faint">Step {step} of 2</p>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-1.5" aria-hidden="true">
         <span className="h-1 rounded-full bg-signal" />

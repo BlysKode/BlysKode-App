@@ -101,8 +101,8 @@ export default function About() {
             <ol className="space-y-10">
               {PRINCIPLES.map((principle, i) => (
                 <li key={principle.title} data-reveal className="flex gap-6">
-                  <span className="mt-1 font-mono text-[0.78rem] font-semibold text-faint">
-                    {String(i + 1).padStart(2, '0')}
+                  <span className="mt-1 text-[0.95rem] font-semibold text-faint">
+                    {i + 1}.
                   </span>
                   <div>
                     <h3 className="text-[1.14rem]">{principle.title}</h3>

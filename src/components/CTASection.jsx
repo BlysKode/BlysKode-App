@@ -23,15 +23,15 @@ export default function CTASection({ titleAs: Title = 'h2', detailed = false }) 
       />
       <div className="shell relative grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <span className="mono-label">No deck. No pressure. One call.</span>
+          <span className="mono-label">{detailed ? 'Contact' : 'Start a project'}</span>
           <Title className="mt-4 text-[26px] leading-[1.25] sm:text-[32px]">
             {detailed ? (
               <>
-                Tell us what you are <span className="serif text-coral">building.</span>
+                Tell us what you are building.
               </>
             ) : (
               <>
-                Tell us what’s <span className="serif text-coral">leaking.</span>
+                Tell us what is slowing you down.
               </>
             )}
           </Title>

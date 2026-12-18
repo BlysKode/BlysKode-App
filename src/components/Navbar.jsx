@@ -273,8 +273,8 @@ export default function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-5">
-          <span className="hidden font-mono text-[12px] tracking-[0.06em] text-faint 2xl:inline">
-            BROOKLYN, NY · WORKING WORLDWIDE
+          <span className="hidden text-[13px] text-faint 2xl:inline">
+            Brooklyn, NY · Remote team
           </span>
           <a href={CALL_URL} target="_blank" rel="noreferrer" className="btn btn-grad px-3.5 text-[14px] sm:px-[22px] sm:text-[15px]">
             <span className="min-[380px]:hidden">Call us</span>

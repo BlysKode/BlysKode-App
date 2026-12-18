@@ -100,8 +100,8 @@ export default function HireHub() {
             <ol className="stack-top grid gap-10 sm:grid-cols-3">
               {HOW.map(([title, desc], i) => (
                 <li key={title} data-reveal>
-                  <span className="font-mono text-[0.76rem] font-semibold text-faint">
-                    {String(i + 1).padStart(2, '0')}
+                  <span className="text-[0.95rem] font-semibold text-faint">
+                    {i + 1}.
                   </span>
                   <h3 className="mt-3 text-[1.1rem]">{title}</h3>
                   <p className="mt-2.5 text-[0.93rem] leading-relaxed text-body">{desc}</p>

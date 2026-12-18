@@ -4,10 +4,10 @@ import { PROJECT_BY_SLUG } from '../../data/portfolio'
 import { SPECIALIZED_LIST } from '../../data/services'
 import { FAQS } from '../../data/faq'
 
-function SecHead({ no, children, note }) {
+function SecHead({ kicker, children, note }) {
   return (
     <div className="sec-head">
-      <span className="no">{no}</span>
+      <span className="no">{kicker}</span>
       <h2>{children}</h2>
       {note && <p>{note}</p>}
     </div>
@@ -21,44 +21,40 @@ const BUILDS = [
     tone: 't-cyan',
     what: ['ai'],
     who: 'home',
-    no: 'BUILD / 01',
-    tag: 'HOME SERVICES',
+    tag: 'Home services',
     title: 'The 9pm call, answered',
     body: 'An AI receptionist for home service crews. It answers, books the job and texts the customer back.',
-    tags: ['AI VOICE', 'BOOKING', 'SMS FOLLOW UP', 'CRM SYNC'],
+    tags: ['AI voice', 'Booking', 'SMS follow up', 'CRM sync'],
     to: '/services/ai-automation',
   },
   {
     tone: 't-coral',
     what: ['ai', 'product'],
     who: 'clinic',
-    no: 'BUILD / 02',
-    tag: 'CLINICS',
+    tag: 'Clinics',
     title: 'Front desk, minus phone tag',
     body: 'Booking, reminders and intake forms for clinics, so the front desk stops chasing patients.',
-    tags: ['BOOKING', 'REMINDERS', 'INTAKE FORMS'],
+    tags: ['Booking', 'Reminders', 'Intake forms'],
     to: '/services/custom-software-development',
   },
   {
     tone: 't-violet',
     what: ['product'],
     who: 'saas',
-    no: 'BUILD / 03',
-    tag: 'SAAS FOUNDERS',
+    tag: 'SaaS founders',
     title: 'An MVP users can pay for',
     body: 'Designed, built and launched in weeks, with billing and an admin panel from day one.',
-    tags: ['WEB APP', 'BILLING', 'ADMIN'],
+    tags: ['Web app', 'Billing', 'Admin panel'],
     to: '/services/mvp-development',
   },
   {
     tone: 't-lime',
     what: ['cloud'],
     who: 'ops',
-    no: 'BUILD / 04',
-    tag: 'CLOUD & DEVOPS',
+    tag: 'Ops and platform teams',
     title: 'Deploys that stop being scary',
     body: 'AWS, Kubernetes and GitOps done right, with monitoring and a cloud bill that makes sense.',
-    tags: ['AWS / EKS', 'TERRAFORM', 'GITOPS', 'CI/CD'],
+    tags: ['AWS EKS', 'Terraform', 'GitOps', 'CI/CD'],
     to: '/services/cloud-devops',
   },
 ]
@@ -87,10 +83,10 @@ export function Work() {
     <section id="work" className="sec">
       <div className="shell">
         <SecHead
-          no="01 / WORK"
-          note="Four kinds of build. One rule: it pays for itself."
+          kicker="What we build"
+          note="The four projects we are asked for most. Each one has to pay for itself, in hours saved or revenue won."
         >
-          Built to make <span className="serif">money,</span> not decks
+          Built to make money, not slide decks
         </SecHead>
 
         <p className="filter-line">
@@ -118,12 +114,8 @@ export function Work() {
 
         <div className="work">
           {BUILDS.map((b) => (
-            <Link key={b.no} to={b.to} className={`tile ${b.tone} ${matches(b) ? '' : 'dim'}`}>
-              <div className="shape" aria-hidden="true" />
-              <div className="idx">
-                <span>{b.no}</span>
-                <span>{b.tag}</span>
-              </div>
+            <Link key={b.title} to={b.to} className={`tile ${b.tone} ${matches(b) ? '' : 'dim'}`}>
+              <p className="idx">{b.tag}</p>
               <h3>{b.title}</h3>
               <p>{b.body}</p>
               <div className="tags">
@@ -134,7 +126,10 @@ export function Work() {
             </Link>
           ))}
         </div>
-        <p className="work-note">↳ Yours looks different? That’s the point of custom.</p>
+        <p className="work-note">
+          Not on this list? Most of our projects aren’t.{' '}
+          <Link to="/contact">Tell us what you need</Link> and we will say honestly whether we are a fit.
+        </p>
       </div>
     </section>
   )
@@ -145,7 +140,7 @@ export function Work() {
 const PAINS = [
   ['“We miss calls after hours.”', <><b>We answer it</b>, and book the job.</>],
   ['“Our MVP has been ‘almost done’ for months.”', <><b>We cut, ship,</b> then grow it with users.</>],
-  ['“Deploys break things. The cloud bill makes no sense.”', <><b>We rebuild the platform</b>, and shipping gets boring.</>],
+  ['“Deploys break things. The cloud bill makes no sense.”', <><b>We rebuild the platform</b> so a release is a non event.</>],
   ['“The last agency kept the code hostage.”', <><b>You own 100%</b>: code, infrastructure and docs.</>],
   ['“We never know what the developers are doing.”', <><b>You get a demo every week</b> and a tracker you can open any time.</>],
   ['“Every estimate turned into a bigger invoice.”', <><b>We price it up front</b>, and say so when a brief is too vague to price.</>],
@@ -154,18 +149,18 @@ const PAINS = [
 export function Why() {
   return (
     <section id="why" className="why-panel band-dark">
-      <SecHead no="02 / WHY BLYSKODE" note="No decks. Working software, every week.">
-        Human, <span className="serif">on purpose</span>
+      <SecHead kicker="Why Blyskode" note="Six things we hear on almost every first call, and what we do about each.">
+        Why teams switch to us
       </SecHead>
       <p className="why-big">
-        A <span className="hl">missed call</span> is money leaking.{' '}
-        <span className="serif">We plug the leak.</span>
+        Most clients come to us after software has already cost them money: a{' '}
+        <span className="hl">missed call</span>, a launch that kept slipping, or an invoice nobody
+        expected.
       </p>
 
       <ul className="pains">
-        {PAINS.map(([pain, fix], i) => (
+        {PAINS.map(([pain, fix]) => (
           <li key={pain} className="pain">
-            <span className="pn">/{String(i + 1).padStart(2, '0')}</span>
             <h3>{pain}</h3>
             <p>{fix}</p>
           </li>
@@ -180,8 +175,7 @@ export function Why() {
 const PROGRAMS = [
   {
     name: 'Launch',
-    serif: 'the MVP program',
-    when: 'WEEKS, NOT QUARTERS',
+    sub: 'a new product, to its first paying users',
     body: 'For founders with an idea and a deadline. We cut the scope to what earns its first users, then build it in weekly slices you can click.',
     items: ['Design in week 1', 'Billing and admin included', 'Launched to real users'],
     to: '/services/mvp-development',
@@ -189,8 +183,7 @@ const PROGRAMS = [
   },
   {
     name: 'Automate',
-    serif: 'the AI program',
-    when: 'LIVE IN WEEKS',
+    sub: 'calls, bookings and follow ups on autopilot',
     body: 'For businesses losing money to missed calls and manual follow ups. AI that answers, books and syncs with the tools you already use.',
     items: ['AI receptionist and booking', 'SMS follow up flows', 'CRM and calendar sync'],
     to: '/services/ai-automation',
@@ -198,8 +191,7 @@ const PROGRAMS = [
   },
   {
     name: 'Scale',
-    serif: 'the cloud program',
-    when: 'PLATFORM, DONE RIGHT',
+    sub: 'deploys, monitoring and the cloud bill',
     body: 'For teams slowed down by infrastructure. Repeatable deploys, monitoring before traffic arrives, and a cloud bill you can explain.',
     items: ['AWS and Kubernetes', 'CI/CD and GitOps', 'Monitoring and cost control'],
     to: '/services/cloud-devops',
@@ -207,8 +199,7 @@ const PROGRAMS = [
   },
   {
     name: 'Rescue',
-    serif: 'the fix it program',
-    when: 'STARTS WITH AN AUDIT',
+    sub: 'a product that is stuck or breaking',
     body: 'For products stuck at 80%. We read the code, tell you plainly what is wrong, then stabilise it and finish the job.',
     items: ['Honest audit, plain language', 'Stable deploys and backups', 'Docs your team can use'],
     to: '/services/product-engineering',
@@ -232,9 +223,7 @@ function Accordion({ items, className = '', idPrefix }) {
                 aria-controls={`${idPrefix}-${i}`}
                 onClick={() => setOpen(isOpen ? -1 : i)}
               >
-                <span className="pn">/{String(i + 1).padStart(2, '0')}</span>
                 <span className="title">{item.title}</span>
-                {item.when && <span className="when">{item.when}</span>}
                 <span className="plus" aria-hidden="true">
                   +
                 </span>
@@ -259,13 +248,12 @@ export function Programs() {
     key: p.name,
     title: (
       <>
-        {p.name} <span className="serif">{p.serif}</span>
+        {p.name}
+        <span className="sub">{p.sub}</span>
       </>
     ),
-    when: p.when,
     body: (
       <>
-        <span aria-hidden="true" />
         <div>
           <p>{p.body}</p>
           <Link to={p.to} className="go">
@@ -284,13 +272,13 @@ export function Programs() {
   return (
     <section id="programs" className="sec">
       <div className="shell">
-        <SecHead no="03 / PROGRAMS" note="Scoped and priced up front.">
-          Pick a <span className="serif">program</span>
+        <SecHead kicker="Ways to work with us" note="Every engagement starts with a written scope and a fixed estimate, before any work is billed.">
+          Four common starting points
         </SecHead>
         <Accordion items={items} idPrefix="program" />
 
         <nav className="also" aria-label="More services">
-          <span className="mono">ALSO ON THEIR OWN</span>
+          <span>We also take on:</span>
           {SPECIALIZED_LIST.map((s) => (
             <Link key={s.slug} to={`/services/${s.slug}`}>
               {s.title}
@@ -306,26 +294,23 @@ export function Programs() {
 /* ---------------------------------------------------------------- process */
 
 const STEPS = [
-  ['s1', 'DAY 1', '①', 'Scope & estimate', 'One call, then a written scope and a real number the next business day.'],
-  ['s2', 'WEEK 1', '②', 'Something to click', 'A thin working slice in week one, so you judge software, not slides.'],
-  ['s3', 'EVERY WEEK', '③', 'The demo', 'Live software every Friday, against a tracker you can open any time.'],
-  ['s4', 'LAUNCH', '④', 'It’s all yours', 'Staged release, monitoring, then code, infrastructure and docs handed over.'],
+  ['s1', 'Day 1', 'Scope and estimate', 'One call, then a written scope and a real number the next business day.'],
+  ['s2', 'Week 1', 'Something to click', 'A thin working slice in week one, so you judge software, not slides.'],
+  ['s3', 'Every week', 'The Friday demo', 'Live software every Friday, against a tracker you can open any time.'],
+  ['s4', 'Launch', 'Handover', 'Staged release and monitoring, then the code, infrastructure and docs are handed to you.'],
 ]
 
 export function Process() {
   return (
     <section id="process" className="sec">
       <div className="shell">
-        <SecHead no="04 / PROCESS" note="Short loops. Plain language.">
-          Weekly <span className="serif">demo day</span>
+        <SecHead kicker="Process" note="You see working software every week and can open the project tracker whenever you like.">
+          How a project runs
         </SecHead>
         <ol className="process">
-          {STEPS.map(([tone, when, n, title, body]) => (
+          {STEPS.map(([tone, when, title, body]) => (
             <li key={title} className={`step ${tone}`}>
-              <div className="when">
-                <span>{when}</span>
-                <span aria-hidden="true">{n}</span>
-              </div>
+              <div className="when">{when}</div>
               <h3>{title}</h3>
               <p>{body}</p>
             </li>
@@ -360,7 +345,7 @@ export function Process() {
                 100<em>%</em>
               </div>
               <h3>Code ownership</h3>
-              <p>Your repo. Your cloud. Your IP.</p>
+              <p>Your repository, cloud account and IP.</p>
             </dd>
           </div>
         </dl>
@@ -381,8 +366,8 @@ export function Proof() {
   return (
     <section id="case-studies" className="sec">
       <div className="shell">
-        <SecHead no="05 / PROOF" note="Real projects, with the numbers we can show.">
-          Shipped, <span className="serif">running,</span> measurable
+        <SecHead kicker="Case studies" note="Real client projects, with the numbers we are allowed to share.">
+          Recent work, still running
         </SecHead>
         <div className="proof">
           {FEATURED.map(([slug, metric, label]) => {
@@ -415,18 +400,13 @@ export function Questions() {
   const items = FAQS.map((f) => ({
     key: f.q,
     title: f.q,
-    body: (
-      <>
-        <span aria-hidden="true" />
-        <p>{f.a}</p>
-      </>
-    ),
+    body: <p>{f.a}</p>,
   }))
   return (
     <section id="faq" className="sec faq">
       <div className="shell">
-        <SecHead no="06 / FAQ" note="Still unsure? Send the brief and we will tell you honestly.">
-          Answered <span className="serif">before</span> you ask
+        <SecHead kicker="FAQ" note="Not covered here? Ask in your brief and we will answer it directly.">
+          Questions clients ask us
         </SecHead>
         <Accordion items={items} idPrefix="faq" />
       </div>

@@ -10,8 +10,7 @@ export default function PageCTA({
       <div className="shell">
         <div className="band-dark rounded-[34px] px-6 py-12 sm:px-12 sm:py-16 lg:px-[72px]">
           <div className="relative max-w-2xl">
-            <span className="mono-label text-[#ff8a66]">No deck. No pressure. One call.</span>
-            <h2 className="mt-4 text-[1.7rem] leading-[1.25] text-white sm:text-[2.1rem]">{heading}</h2>
+            <h2 className=" text-[1.7rem] leading-[1.25] text-white sm:text-[2.1rem]">{heading}</h2>
             <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.65] text-[#b3bdd2]">{sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/contact" className="btn btn-primary">

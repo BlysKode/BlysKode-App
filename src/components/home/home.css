@@ -1272,3 +1272,115 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------------------- plain labels
+   Sentence case sans labels instead of numbered mono tags, no decorative
+   shapes on the work tiles, one serif accent (the hero) on the page. */
+
+.home .hero-meta {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home .stage-note,
+.home .work-note {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.home .work-note a {
+  color: var(--cyan);
+  font-weight: 600;
+}
+.home .work-note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home .drag-hint {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.home .sec-head .no {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  flex-basis: 100%;
+}
+.home .sec-head h2 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+.home .sec-head > p {
+  max-width: 460px;
+}
+.home .tile .idx {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0.9;
+}
+.home .tile .tags span {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.home .case .cat {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home .pain {
+  grid-template-columns: 1fr 1.2fr;
+}
+.home .acc-head {
+  grid-template-columns: 1fr auto;
+}
+.home .faq .acc-head {
+  grid-template-columns: 1fr auto;
+}
+.home .acc-head .title .sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.home .acc-inner {
+  grid-template-columns: 1fr 1fr;
+}
+.home .faq .acc-inner {
+  grid-template-columns: minmax(0, 760px);
+}
+.home .also > span {
+  font-size: 15px;
+  color: var(--faint);
+}
+.home .step .when {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+@media (max-width: 640px) {
+  .home .pain {
+    grid-template-columns: 1fr;
+  }
+  .home .pain p {
+    grid-column: 1;
+  }
+  .home .acc-head,
+  .home .faq .acc-head {
+    grid-template-columns: 1fr auto;
+  }
+  .home .acc-inner,
+  .home .faq .acc-inner {
+    grid-template-columns: 1fr;
+    padding-left: 6px;
+  }
+}

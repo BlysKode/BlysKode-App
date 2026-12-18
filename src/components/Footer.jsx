@@ -95,9 +95,9 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 font-mono text-[12px] tracking-[0.06em] text-faint uppercase sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-[13px] text-faint sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} Blyskode. All rights reserved.</p>
-          <p>Custom software, shipped weekly</p>
+          <p>Custom software, AI and cloud engineering</p>
         </div>
       </div>
     </footer>
