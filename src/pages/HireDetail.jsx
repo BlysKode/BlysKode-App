@@ -202,7 +202,7 @@ export default function HireDetail() {
       </div>
 
       <PageCTA
-        heading={`Need ${role.toLowerCase()}?`}
+        heading={`Need ${role}?`}
         sub="Send us the requirements and we will come back with a shortlist inside one business day."
       />
     </>

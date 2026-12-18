@@ -3,8 +3,9 @@
 /* ==========================================================================
    Blyskode design system
 
-   Deep navy ground, panels one step lighter, and a single cyan to blue
-   gradient reserved for primary actions, progress and the closing panel.
+   Near black ground, panels one step lighter, cyan for emphasis and coral
+   for the one action that matters on each screen. Mono labels carry the
+   section numbers, an italic serif word carries the voice of each heading.
 
    `ink` is the strongest text colour and `paper` the page ground, so on this
    dark theme ink is near white. Never use `bg-ink` for a surface.
@@ -12,40 +13,45 @@
 
 @theme {
   /* Surfaces */
-  --color-paper: #061426;
-  --color-paper-soft: #0a1f38;
-  --color-paper-mute: #0b2a44;
+  --color-paper: #010102;
+  --color-paper-soft: #0a0c11;
+  --color-paper-mute: #10131b;
 
   /* Text */
-  --color-ink: #f8fbff;
-  --color-ink-soft: #d5e3f0;
-  --color-body: #a9bfd4;
-  --color-muted: #8ea6bd;
-  --color-faint: #6f8aa4;
+  --color-ink: #f5f6f8;
+  --color-ink-soft: #d7dce5;
+  --color-body: #a3abb9;
+  --color-muted: #9aa3b2;
+  --color-faint: #7a8392;
 
   /* Hairlines */
-  --color-line: #143653;
-  --color-line-soft: #102b45;
+  --color-line: #1c1e23;
+  --color-line-soft: #141519;
+  --color-line-strong: #2a2c31;
 
   /* Accent */
-  --color-signal: #22d3ee;
-  --color-signal-deep: #67e8f9;
-  --color-signal-wash: #0b2a44;
+  --color-signal: #00c2e8;
+  --color-signal-deep: #5fdcf5;
+  --color-signal-wash: #06222b;
+  --color-coral: #ff5c39;
+  --color-violet: #8b7cff;
+  --color-lime: #c8f04a;
 
   /* Gradient stops */
-  --color-grad-from: #06b6d4;
-  --color-grad-to: #2563eb;
+  --color-grad-from: #00c2e8;
+  --color-grad-to: #2f6bff;
 
   /* Support */
   --color-amber: #fbbf24;
   --color-amber-wash: #2a2413;
-  --color-jade: #34d399;
-  --color-jade-wash: #0b3038;
+  --color-jade: #3ddc84;
+  --color-jade-wash: #0b2a1c;
   --color-rose: #fb7185;
 
-  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: Georgia, 'Times New Roman', serif;
 }
 
 /* Base and component styles live in Tailwind layers. Left unlayered they
@@ -64,13 +70,12 @@
 
   body {
     @apply bg-paper font-body text-body antialiased;
-    font-size: 16.5px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
     overscroll-behavior: none;
     /* Clip horizontal overflow from entrance animations without creating a
        scroll container, so ScrollTrigger pinning keeps working. */
     overflow-x: clip;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss03';
   }
 
   h1,
@@ -79,15 +84,11 @@
   h4 {
     @apply font-display text-ink;
     font-weight: 700;
-    letter-spacing: -0.022em;
-    line-height: 1.14;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     text-wrap: balance;
   }
 
-  h1,
-  h2 {
-    font-weight: 800;
-  }
 
   :focus-visible {
     outline: 2px solid var(--color-signal);
@@ -96,8 +97,8 @@
   }
 
   ::selection {
-    background: var(--color-grad-to);
-    color: #fff;
+    background: var(--color-signal);
+    color: #00131a;
   }
 
   ::-webkit-scrollbar {
@@ -107,12 +108,12 @@
     background: var(--color-paper-soft);
   }
   ::-webkit-scrollbar-thumb {
-    background: #1c4365;
+    background: #2a2c31;
     border: 2px solid var(--color-paper-soft);
     border-radius: 8px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a5c86;
+    background: #3a3d44;
   }
 }
 
@@ -127,21 +128,35 @@
      -------------------------------------------------------------------------- */
 
   .shell {
-    @apply mx-auto w-full max-w-[1308px] px-5 sm:px-7 lg:px-10;
+    @apply mx-auto w-full max-w-[1440px];
+    padding-inline: clamp(20px, 4.5vw, 64px);
+  }
+
+  /* The italic serif word that gives each heading its voice */
+  .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* "01 / WORK" style labels */
+  .mono-label {
+    @apply font-mono text-[12px] tracking-[0.06em] text-signal uppercase;
   }
 
   .eyebrow {
-    @apply block font-display text-[0.82rem] font-bold tracking-[0.02em] text-signal uppercase;
+    @apply block font-mono text-[12px] font-medium tracking-[0.06em] text-signal uppercase;
   }
   .lede {
-    @apply text-[1.02rem] leading-[1.68] text-body sm:text-[1.1rem];
+    @apply text-[1rem] leading-[1.65] text-body sm:text-[1.05rem];
     max-width: 62ch;
   }
 
   /* Buttons ---------------------------------------------------------------- */
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-transparent px-7 py-3 font-display text-[0.95rem] font-semibold whitespace-nowrap;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-transparent px-[22px] py-[11px] font-display text-[15px] font-semibold tracking-[0.01em] whitespace-nowrap;
     transition:
       background-color 0.22s ease,
       border-color 0.22s ease,
@@ -149,35 +164,42 @@
       box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   }
+  /* Coral is the one primary action on a screen */
   .btn-primary {
     color: #fff;
-    /* Painted under the transparent border, or the gradient repeats there. */
-    background: linear-gradient(90deg, var(--color-grad-from), var(--color-grad-to)) border-box;
+    background: var(--color-coral);
   }
   .btn-secondary,
   .btn-ghostDark {
     @apply text-ink;
-    border-color: #1b4668;
-    background: #0b2239;
+    border-color: rgba(255, 255, 255, 0.16);
+    background: transparent;
   }
   .btn-onDark {
     background: #fff;
-    color: #0b2239;
+    color: #0a0c11;
+  }
+  /* The cyan to blue pill in the top bar */
+  .btn-grad {
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-grad-from), var(--color-grad-to)) border-box;
   }
   @media (hover: hover) and (pointer: fine) {
     .btn:hover {
       transform: translateY(-1px);
     }
     .btn-primary:hover {
-      box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.9);
+      background: #ff7355;
+    }
+    .btn-grad:hover {
+      box-shadow: 0 12px 28px -12px rgba(47, 107, 255, 0.9);
     }
     .btn-secondary:hover,
     .btn-ghostDark:hover {
-      border-color: #2c6a98;
-      background: #0e2c49;
+      border-color: #fff;
     }
     .btn-onDark:hover {
-      background: #e6f1fb;
+      background: #e9edf3;
     }
   }
   .btn:active {
@@ -190,13 +212,14 @@
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn:hover .arrow {
-    transform: translateX(3px);
+    transform: translate(3px, -3px);
   }
 
   /* Cards ------------------------------------------------------------------ */
 
   .card {
-    @apply rounded-[20px] border border-line bg-paper-soft;
+    @apply rounded-[22px] border border-line-strong;
+    background: linear-gradient(180deg, var(--color-paper-mute), var(--color-paper-soft));
     transition:
       border-color 0.28s ease,
       box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -206,9 +229,9 @@
   /* Most cards are a single link filling the card. Keyboard users land on
      that link, so the card has to answer, not just the text inside it. */
   .card-hoverable:focus-within {
-    border-color: #245c86;
+    border-color: rgba(0, 194, 232, 0.45);
     transform: translateY(-3px);
-    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
   }
   .card-hoverable:focus-within {
     outline: 2px solid var(--color-signal);
@@ -233,48 +256,55 @@
     position: fixed;
     left: 1rem;
     top: 1rem;
-    @apply rounded-lg bg-white px-5 py-3 font-display text-[0.92rem] font-semibold text-[#0b2239];
+    @apply rounded-full bg-white px-5 py-3 font-display text-[0.92rem] font-semibold text-[#0a0c11];
   }
 
-  /* Fields on the white estimate form --------------------------------------- */
+  /* Form fields ------------------------------------------------------------- */
 
   .field {
-    @apply w-full rounded-xl border border-transparent bg-[#f1f5f9] px-4 py-3 text-[0.95rem] text-[#0b2239] transition-colors;
-    color-scheme: light;
+    @apply w-full rounded-xl border border-line-strong bg-white/[0.04] px-4 py-3 text-[15px] text-ink transition-colors;
+    min-height: 48px;
   }
   .field::placeholder {
-    color: #5b6f86;
+    color: var(--color-faint);
   }
   .field:focus {
-    @apply border-grad-to bg-white outline-none;
+    @apply border-signal bg-white/[0.06] outline-none;
+  }
+  select.field option {
+    background: #0a0c11;
+    color: #f5f6f8;
   }
   /* One chevron drawn by us, not whatever the platform supplies. */
   select.field {
     appearance: none;
     cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b6f86' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300c2e8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     padding-right: 2.6rem;
   }
 
-  /* Pill labels: the stack, phase windows, the hero badge */
+  /* Mono pill labels */
   .pill {
-    @apply inline-flex items-center justify-center rounded-full border border-[#12405f] bg-paper-mute px-4 py-1.5 text-[0.8rem] font-medium text-[#a5f3fc];
+    @apply inline-flex items-center justify-center rounded-full border border-line-strong px-3.5 py-1.5 font-mono text-[12px] tracking-[0.04em] text-muted;
   }
 
   /* Soft light behind the page, anchored to the document rather than the
      viewport so it scrolls away with the section it belongs to. */
   .glow-top {
     background:
-      radial-gradient(560px 480px at 4% 3%, rgba(3, 105, 161, 0.62), transparent 72%),
-      radial-gradient(560px 460px at 98% 4%, rgba(20, 94, 110, 0.5), transparent 72%);
+      radial-gradient(900px 480px at 82% -10%, rgba(0, 194, 232, 0.16), transparent 60%),
+      radial-gradient(700px 420px at 8% 0%, rgba(47, 107, 255, 0.13), transparent 60%);
   }
-  .glow-mid {
-    background: radial-gradient(closest-side, rgba(37, 52, 150, 0.4), transparent);
-  }
-  .glow-left {
-    background: radial-gradient(closest-side, rgba(15, 100, 115, 0.45), transparent);
+  /* The faint 120px grid behind the top of a page, fading out downwards */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 120px 120px;
+    opacity: 0.35;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
   }
 
   /* Vertical rhythm ------------------------------------------------------- */
@@ -300,7 +330,7 @@
 
   /* The opening block of an inner page, clearing the fixed header. */
   .page-head {
-    @apply pt-[100px] pb-10 sm:pt-[124px] sm:pb-14 lg:pt-[148px] lg:pb-20;
+    @apply pt-[96px] pb-10 sm:pt-[112px] sm:pb-14 lg:pt-[128px] lg:pb-16;
   }
 
   /* Gap between a section heading and the grid or list beneath it. */
@@ -316,7 +346,11 @@
 
   /* The gradient panel behind every closing call to action */
   .band-dark {
-    background: linear-gradient(90deg, #075985, #1d4ed8);
+    background:
+      radial-gradient(900px 520px at 88% -10%, rgba(0, 194, 232, 0.22), transparent 60%),
+      radial-gradient(760px 520px at -8% 110%, rgba(255, 92, 57, 0.18), transparent 60%),
+      linear-gradient(135deg, #0d1533 0%, #1a1140 48%, #062f38 100%);
+    border: 1px solid rgba(139, 124, 255, 0.38);
     position: relative;
     overflow: hidden;
   }
@@ -332,7 +366,7 @@
     max-width: 68ch;
   }
   .article-prose h2 {
-    @apply mt-12 mb-4 font-display text-2xl font-semibold text-ink sm:text-[1.75rem];
+    @apply mt-12 mb-4 font-display text-2xl font-bold text-ink sm:text-[1.7rem];
   }
   .article-prose h3 {
     @apply mt-9 mb-3 font-display text-xl font-semibold text-ink;
@@ -355,7 +389,7 @@
   }
   .article-prose a {
     @apply text-signal underline underline-offset-[3px];
-    text-decoration-color: rgba(34, 211, 238, 0.4);
+    text-decoration-color: rgba(0, 194, 232, 0.4);
   }
   .article-prose a:hover {
     text-decoration-color: var(--color-signal);

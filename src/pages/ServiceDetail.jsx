@@ -170,7 +170,7 @@ export default function ServiceDetail() {
         </section>
       </div>
 
-      <PageCTA heading={`Need ${title.toLowerCase()}?`} />
+      <PageCTA heading={`Need help with ${title}?`} />
     </>
   )
 }

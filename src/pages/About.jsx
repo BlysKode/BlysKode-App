@@ -13,7 +13,7 @@ const PRINCIPLES = [
   },
   {
     title: 'Ship in increments you can judge',
-    body: 'Every two weeks there is something running that you can click through. Progress you have to take on faith is not progress, it is a status report.',
+    body: 'Every week there is something running that you can click through. Progress you have to take on faith is not progress, it is a status report.',
   },
   {
     title: 'Leave the codebase better than the brief required',
@@ -26,7 +26,7 @@ const PRINCIPLES = [
 ]
 
 const FACTS = [
-  { to: 11, suffix: '', label: 'Service lines under one contract' },
+  { to: 12, suffix: '', label: 'Service lines under one contract' },
   { to: 8, suffix: '', label: 'Developer specialisms you can hire directly' },
   { to: 24, suffix: 'h', label: 'To a scoped estimate' },
   { to: 100, suffix: '%', label: 'Remote, working across US and UK hours' },

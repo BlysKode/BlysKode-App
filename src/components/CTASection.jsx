@@ -1,10 +1,7 @@
-import { useRef, useState } from 'react'
-import { useGSAP } from '@gsap/react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { Check } from 'lucide-react'
-import { revealIn } from '../lib/motion'
 
-const CONTACT_EMAIL = 'blyskode@gmail.com'
+const CONTACT_EMAIL = 'info@blyskode.com'
 const WEB3FORMS_KEY = '3cb72e6b-caef-404a-8488-f16790ea2b8c'
 
 const SERVICES = [
@@ -28,7 +25,7 @@ const PROMISES = [
   'No retainer talk until the work is worth doing',
 ]
 
-const LABEL = 'mb-1.5 block text-[0.82rem] font-medium text-[#475a70]'
+const LABEL = 'mb-1.5 block font-mono text-[12px] tracking-[0.06em] text-muted uppercase'
 
 const EMPTY_FORM = {
   name: '',
@@ -41,14 +38,15 @@ const EMPTY_FORM = {
   botcheck: '',
 }
 
+const CALL_URL = 'https://calendly.com/blyskode/30min'
+
 /**
- * The closing panel. On the home page the form asks for three things; the
+ * The closing block. On the home page the form asks for three things; the
  * contact page passes `detailed` and also collects company, service, budget
- * and timeline. On a phone the home page links to /contact instead of
- * unrolling a form at the end of a long scroll.
+ * and timeline. The form is the primary route: it reaches us even when an
+ * email client is not set up on the visitor's machine.
  */
 export default function CTASection({ titleAs: Title = 'h2', detailed = false }) {
-  const root = useRef(null)
   const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
 
@@ -88,188 +86,167 @@ export default function CTASection({ titleAs: Title = 'h2', detailed = false }) 
     }
   }
 
-  useGSAP(() => revealIn(root.current, { stagger: 0.06 }), { scope: root })
-
   return (
-    <section id="contact" ref={root} className="section-home">
-      <div className="shell">
-        <div
-          data-reveal
-          className="band-dark grid gap-8 rounded-[28px] px-5 py-7 sm:px-10 sm:py-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:gap-16 lg:px-[52px]"
-        >
-          <div>
-            <Title className="text-[1.7rem] leading-[1.15] text-white sm:text-[2.4rem] xl:text-[2.7rem]">
-              Tell us what you are building.
-            </Title>
-            <p
-              className={`mt-5 max-w-[34em] text-[1.02rem] leading-normal text-white/85 sm:block sm:text-[1.12rem] ${
-                detailed ? '' : 'hidden'
-              }`}
-            >
-              Send the brief, however rough. We read every one ourselves and come back with a
-              scope, a timeline and a number within one business day.
-            </p>
-
-            <ul className={`mt-6 space-y-3.5 sm:block ${detailed ? '' : 'hidden'}`}>
-              {PROMISES.map((promise) => (
-                <li key={promise} className="flex gap-3 text-[0.98rem] font-medium text-white">
-                  <Check size={17} className="mt-1 shrink-0" strokeWidth={2.6} aria-hidden="true" />
-                  {promise}
-                </li>
-              ))}
-            </ul>
-
-            {detailed && (
-              <a
-                href="https://calendly.com/blyskode/30min"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-onDark mt-8"
-              >
-                Book a 30 minute call
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+    <section id="contact" className="relative overflow-hidden pt-16 sm:pt-24" >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-[-10%] bottom-[-35%] h-[70%] bg-[radial-gradient(50%_100%_at_50%_100%,rgba(0,194,232,0.24),transparent_70%)]"
+      />
+      <div className="shell relative grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-16">
+        <div>
+          <span className="mono-label">No deck. No pressure. One call.</span>
+          <Title className="mt-4 text-[26px] leading-[1.25] sm:text-[32px]">
+            {detailed ? (
+              <>
+                Tell us what you are <span className="serif text-coral">building.</span>
+              </>
+            ) : (
+              <>
+                Tell us what’s <span className="serif text-coral">leaking.</span>
+              </>
             )}
+          </Title>
+          <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-muted">
+            Two sentences is enough. We read every brief ourselves and come back with a scope, a
+            timeline and a number within one business day.
+          </p>
 
-            {!detailed && (
-              <Link to="/contact" className="btn btn-primary mt-5 w-full sm:hidden">
-                Get a scoped estimate
-              </Link>
-            )}
+          <ul className="mt-6 space-y-3">
+            {PROMISES.map((promise) => (
+              <li key={promise} className="flex gap-3 text-[15px] text-ink-soft">
+                <Check size={17} className="mt-0.5 shrink-0 text-signal" strokeWidth={2.6} aria-hidden="true" />
+                {promise}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Project%20for%20Blyskode`} className="btn btn-secondary">
+              {CONTACT_EMAIL} <span className="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href={CALL_URL} target="_blank" rel="noreferrer" className="btn btn-secondary">
+              Book a 30 minute call
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
+        </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className={`relative self-start rounded-[22px] bg-white p-5 sm:block sm:p-7 ${
-              detailed ? '' : 'hidden'
-            }`}
-          >
-            <p className="text-[1.25rem] font-bold text-[#0b1b2f]">Get a scoped estimate</p>
+        <form
+          onSubmit={handleSubmit}
+          className="card relative self-start p-5 sm:p-7"
+        >
+          <p className="text-[20px] font-bold text-ink">Get a scoped estimate</p>
+          <p className="mt-1 text-[14px] text-muted">Reply within one business day.</p>
 
-            {/* Honeypot. Humans never see it, bots fill it and get rejected. */}
+          {/* Honeypot. Humans never see it, bots fill it and get rejected. */}
+          <input
+            type="text"
+            name="botcheck"
+            value={form.botcheck}
+            onChange={set('botcheck')}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] size-0 opacity-0"
+          />
+
+          <div className="mt-5 grid gap-3.5">
             <input
               type="text"
-              name="botcheck"
-              value={form.botcheck}
-              onChange={set('botcheck')}
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              className="absolute -left-[9999px] size-0 opacity-0"
+              required
+              autoComplete="name"
+              aria-label="Your name"
+              placeholder="Your name"
+              value={form.name}
+              onChange={set('name')}
+              className="field"
             />
-
-            <div className="mt-5 grid gap-3.5">
-              <input
-                type="text"
-                required
-                autoComplete="name"
-                aria-label="Your name"
-                placeholder="Your name"
-                value={form.name}
-                onChange={set('name')}
-                className="field"
-              />
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                aria-label="Work email"
-                placeholder="Work email"
-                value={form.email}
-                onChange={set('email')}
-                className="field"
-              />
-              {detailed && (
-                <>
-                  <input
-                    type="text"
-                    autoComplete="organization"
-                    aria-label="Company, optional"
-                    placeholder="Company (optional)"
-                    value={form.company}
-                    onChange={set('company')}
-                    className="field"
-                  />
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              aria-label="Work email"
+              placeholder="Work email"
+              value={form.email}
+              onChange={set('email')}
+              className="field"
+            />
+            {detailed && (
+              <>
+                <input
+                  type="text"
+                  autoComplete="organization"
+                  aria-label="Company, optional"
+                  placeholder="Company (optional)"
+                  value={form.company}
+                  onChange={set('company')}
+                  className="field"
+                />
+                <div>
+                  <label htmlFor="inq-service" className={LABEL}>
+                    What you need
+                  </label>
+                  <select id="inq-service" value={form.service} onChange={set('service')} className="field">
+                    {SERVICES.map((option) => (
+                      <option key={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="inq-service" className={LABEL}>
-                      What you need
+                    <label htmlFor="inq-budget" className={LABEL}>
+                      Budget
                     </label>
-                    <select
-                      id="inq-service"
-                      value={form.service}
-                      onChange={set('service')}
-                      className="field"
-                    >
-                      {SERVICES.map((option) => (
+                    <select id="inq-budget" value={form.budget} onChange={set('budget')} className="field">
+                      {BUDGETS.map((option) => (
                         <option key={option}>{option}</option>
                       ))}
                     </select>
                   </div>
-                  <div className="grid gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="inq-budget" className={LABEL}>
-                        Budget
-                      </label>
-                      <select
-                        id="inq-budget"
-                        value={form.budget}
-                        onChange={set('budget')}
-                        className="field"
-                      >
-                        {BUDGETS.map((option) => (
-                          <option key={option}>{option}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="inq-timeline" className={LABEL}>
-                        Timeline
-                      </label>
-                      <select
-                        id="inq-timeline"
-                        value={form.timeline}
-                        onChange={set('timeline')}
-                        className="field"
-                      >
-                        {TIMELINES.map((option) => (
-                          <option key={option}>{option}</option>
-                        ))}
-                      </select>
-                    </div>
+                  <div>
+                    <label htmlFor="inq-timeline" className={LABEL}>
+                      Timeline
+                    </label>
+                    <select id="inq-timeline" value={form.timeline} onChange={set('timeline')} className="field">
+                      {TIMELINES.map((option) => (
+                        <option key={option}>{option}</option>
+                      ))}
+                    </select>
                   </div>
-                </>
-              )}
-              <textarea
-                required
-                rows={3}
-                aria-label="What are you building?"
-                placeholder="What are you building?"
-                value={form.message}
-                onChange={set('message')}
-                className="field"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === 'sending'}
-              className="btn btn-primary mt-3.5 w-full disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {status === 'sending' ? 'Sending' : 'Send my brief'}
-            </button>
-
-            {status === 'success' && (
-              <p role="status" className="mt-4 rounded-xl bg-[#e7f8f1] px-4 py-3 text-[0.9rem] text-[#065f46]">
-                Got it. You will hear back from one of us within one business day.
-              </p>
+                </div>
+              </>
             )}
-            {status === 'error' && (
-              <p role="alert" className="mt-4 rounded-xl bg-[#fdecef] px-4 py-3 text-[0.9rem] text-[#9f1239]">
-                That did not send. Please try again, or email us directly at {CONTACT_EMAIL}.
-              </p>
-            )}
-          </form>
-        </div>
+            <textarea
+              required
+              rows={3}
+              aria-label="What is leaking, or what are you building?"
+              placeholder="What is leaking, or what are you building?"
+              value={form.message}
+              onChange={set('message')}
+              className="field"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="btn btn-primary mt-4 w-full disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {status === 'sending' ? 'Sending' : 'Send my brief'}
+            <span className="arrow" aria-hidden="true">↗</span>
+          </button>
+
+          {status === 'success' && (
+            <p role="status" className="mt-4 rounded-xl border border-jade/40 bg-jade-wash px-4 py-3 text-[14px] text-[#b6f5cf]">
+              Got it. You will hear back from one of us within one business day.
+            </p>
+          )}
+          {status === 'error' && (
+            <p role="alert" className="mt-4 rounded-xl border border-rose/40 bg-[#2a0f16] px-4 py-3 text-[14px] text-[#fecdd3]">
+              That did not send. Please try again, or email us directly at {CONTACT_EMAIL}.
+            </p>
+          )}
+        </form>
       </div>
     </section>
   )

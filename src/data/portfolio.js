@@ -42,7 +42,7 @@ export const PROJECTS = [
     ],
     sites: [
       { name: 'Harper Reece', type: 'Custom apparel e-commerce (WooCommerce)', url: 'https://harperreece.com/', image: '/portfolio/webdev/harperreece.png' },
-      { name: 'Medically', type: 'Medical clinic website (US)', url: 'https://www.medically.us/', image: '/portfolio/webdev/medically.png' },
+      { name: 'Medically', type: 'Healthcare website (US)', url: 'https://www.medically.us/', image: '/portfolio/webdev/medically.png' },
       { name: 'Apex Global Biz', type: 'Financial services website', url: 'https://apexglobalbiz.com/', image: '/portfolio/webdev/apexglobalbiz.png' },
       { name: '1920 Agency', type: 'Digital marketing agency', url: 'https://1920agency.com/', image: '/portfolio/webdev/1920agency.png' },
       { name: 'Softwarelogics', type: 'Cloud services platform', url: 'https://softwarelogics.com/', image: '/portfolio/webdev/softwarelogics.png' },
@@ -61,12 +61,12 @@ export const PROJECTS = [
     ogImage: '/portfolio/seo/organic-growth.png',
     highlights: [
       'Organic impressions grew from 6.5K to 17K in three months',
-      'Average Google position improved from 72 to 48',
+      'Measured in Google Search Console, against the previous three months',
       'Local Business Profile: 10,962 views, 3,421 searches',
       'Google, Meta, TikTok, and YouTube campaign management',
     ],
     images: [
-      { src: '/portfolio/seo/organic-growth.png', caption: 'Organic search growth: impressions rose from 6.5K to 17K and average Google position improved from 72 to 48 in three months (Google Search Console).' },
+      { src: '/portfolio/seo/organic-growth.png', caption: 'Organic search growth: impressions rose from 6.5K to 17K in three months, compared with the previous three months (Google Search Console).' },
       { src: '/portfolio/seo/local-gbp.png', caption: 'Local SEO: a client’s Google Business Profile reached 10,962 views and appeared in 3,421 searches for terms like "phone repair service".' },
       { src: '/portfolio/seo/google-ads.png', caption: 'Google Ads campaign management and performance.' },
       { src: '/portfolio/seo/meta-ads.png', caption: 'Meta (Facebook & Instagram) advertising campaigns.' },

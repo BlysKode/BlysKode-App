@@ -40,6 +40,7 @@ export default function PageHeader({
   return (
     <header ref={root} className="page-head relative overflow-hidden border-b border-line">
       <div className="glow-top pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className={`shell relative ${align === 'center' ? 'text-center' : ''}`}>
         {trail && (
@@ -55,7 +56,7 @@ export default function PageHeader({
         )}
 
         <h1
-          className={`ph-item mt-4 max-w-[20ch] text-[1.95rem] leading-[1.12] tracking-[-0.03em] sm:mt-5 sm:text-[2.6rem] lg:text-[3.1rem] ${
+          className={`ph-item mt-4 max-w-[22ch] text-[1.9rem] leading-[1.16] tracking-[-0.02em] sm:mt-5 sm:text-[2.4rem] lg:text-[2.75rem] ${
             align === 'center' ? 'mx-auto' : ''
           }`}
         >
@@ -66,7 +67,7 @@ export default function PageHeader({
             English about what this page is, at a size between the two. */}
         {deck && (
           <p
-            className={`ph-item mt-4 max-w-[52ch] text-[1.14rem] leading-snug font-medium text-ink-soft ${
+            className={`ph-item mt-4 max-w-[52ch] text-[1.1rem] leading-snug font-medium text-ink-soft ${
               align === 'center' ? 'mx-auto' : ''
             }`}
           >

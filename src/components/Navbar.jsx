@@ -17,23 +17,28 @@ const HIRE_MENU = HIRE_LIST.map((r) => ({
   hint: r.tagline,
 }))
 
-// The bar carries five links. The rest (roles, writing) sit in the mobile
-// sheet and the footer, so every page stays reachable from every page.
+// Two menus that reach every service and role page, then the home page's
+// own sections. Writing and company pages sit in the mobile sheet and the
+// footer, so every page stays reachable from every page.
 const LINKS = [
   { label: 'Services', to: '/services', menu: SERVICE_MENU, footer: 'View all services' },
+  { label: 'Hire', to: '/hire-developers', menu: HIRE_MENU, footer: 'View all roles' },
+  { label: 'Work', to: '/#work' },
+  { label: 'Why us', to: '/#why' },
+  { label: 'Programs', to: '/#programs' },
   { label: 'Process', to: '/#process' },
-  { label: 'Work', to: '/portfolio' },
-  { label: 'About', to: '/about' },
-  { label: 'FAQ', to: '/#faq' },
 ]
 
 const MOBILE_LINKS = [
-  ...LINKS.slice(0, 1),
-  { label: 'Hire Developers', to: '/hire-developers', menu: HIRE_MENU, footer: 'View all roles' },
-  ...LINKS.slice(1),
+  ...LINKS,
+  { label: 'Case studies', to: '/portfolio' },
+  { label: 'About', to: '/about' },
   { label: 'Blog', to: '/blog' },
+  { label: 'FAQ', to: '/#faq' },
   { label: 'Contact', to: '/contact' },
 ]
+
+const CALL_URL = 'https://calendly.com/blyskode/30min'
 
 /** Anchors on the home page are never the "current page", so no NavLink. */
 const isAnchor = (to) => to.includes('#')
@@ -66,8 +71,8 @@ function MegaMenu({ link }) {
         to={link.to}
         aria-expanded={open}
         aria-current={active ? 'page' : undefined}
-        className={`inline-flex items-center gap-1 py-2 text-[0.92rem] font-medium transition-colors hover:text-signal ${
-          active ? 'text-signal' : 'text-ink-soft'
+        className={`inline-flex items-center gap-1 px-0.5 py-2.5 text-[15px] font-medium transition-colors hover:text-white ${
+          active ? 'text-white' : 'text-muted'
         }`}
       >
         {link.label}
@@ -85,7 +90,7 @@ function MegaMenu({ link }) {
             : 'pointer-events-none -translate-y-1 opacity-0'
         }`}
       >
-        <div className="w-[620px] overflow-hidden rounded-xl border border-line bg-paper-soft shadow-[0_24px_50px_-16px_rgba(0,0,0,0.7)]">
+        <div className="w-[620px] overflow-hidden rounded-[18px] border border-line-strong bg-paper-soft shadow-[0_40px_90px_rgba(0,0,0,0.55)]">
           <ul className="grid max-h-[62vh] grid-cols-2 gap-0.5 overflow-y-auto p-2.5">
             {link.menu.map((item) => (
               <li key={item.to}>
@@ -234,16 +239,12 @@ export default function Navbar() {
     <header
       /* Above the floating WhatsApp button (z-60), so the open mobile sheet
          is not punctured by it. */
-      className={`fixed inset-x-0 top-0 z-[70] transition-[background-color,box-shadow,border-color] duration-300 ${
-        stuck
-          ? 'border-b border-line bg-paper/90 backdrop-blur-xl'
-          : 'border-b border-line/60 bg-transparent'
-      }`}
+      className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-[rgba(1,1,2,0.72)] backdrop-blur-[14px]"
     >
-      <div className="shell flex h-[76px] items-center gap-3 sm:gap-6 sm:h-[84px]">
-        <Brand />
+      <div className="shell flex h-16 items-center gap-3 sm:gap-7">
+        <Brand registered className="[&_sup]:hidden sm:[&_sup]:inline" />
 
-        <nav className="mx-auto hidden items-center gap-10 lg:flex">
+        <nav aria-label="Main" className="ml-2 hidden items-center gap-[22px] lg:flex xl:ml-[18px] xl:gap-[26px]">
           {LINKS.map((link) =>
             link.menu ? (
               <MegaMenu key={link.label} link={link} />
@@ -251,7 +252,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.to}
-                className="py-2 text-[0.92rem] font-medium text-ink-soft transition-colors hover:text-signal"
+                className="px-0.5 py-2.5 text-[15px] font-medium text-muted transition-colors hover:text-white"
               >
                 {link.label}
               </Link>
@@ -260,8 +261,8 @@ export default function Navbar() {
                 key={link.label}
                 to={link.to}
                 className={({ isActive }) =>
-                  `py-2 text-[0.92rem] font-medium transition-colors hover:text-signal ${
-                    isActive ? 'text-signal' : 'text-ink-soft'
+                  `px-0.5 py-2.5 text-[15px] font-medium transition-colors hover:text-white ${
+                    isActive ? 'text-white' : 'text-muted'
                   }`
                 }
               >
@@ -271,17 +272,22 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <Link to="/contact" className="btn btn-primary px-5 lg:px-9">
-            <span className="lg:hidden">Start</span>
-            <span className="hidden lg:inline">Start a project</span>
-          </Link>
+        <div className="ml-auto flex items-center gap-2 sm:gap-5">
+          <span className="hidden font-mono text-[12px] tracking-[0.06em] text-faint 2xl:inline">
+            BROOKLYN, NY · WORKING WORLDWIDE
+          </span>
+          <a href={CALL_URL} target="_blank" rel="noreferrer" className="btn btn-grad px-3.5 text-[14px] sm:px-[22px] sm:text-[15px]">
+            <span className="min-[380px]:hidden">Call us</span>
+            <span className="hidden min-[380px]:inline">Book a call</span>
+            <span className="arrow hidden sm:inline" aria-hidden="true">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <button
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="-mr-1 grid size-11 place-items-center rounded-lg text-ink lg:hidden"
+            className="-mr-2 grid size-11 shrink-0 place-items-center rounded-lg text-ink lg:hidden"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -292,14 +298,14 @@ export default function Navbar() {
       <span
         ref={progress}
         aria-hidden="true"
-        className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-signal transition-opacity duration-300 ${
+        className={`absolute inset-x-0 -bottom-px h-px origin-left bg-signal transition-opacity duration-300 ${
           stuck ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ transform: 'scaleX(0)' }}
       />
 
       {open && (
-        <div className="max-h-[calc(100svh-76px)] overflow-y-auto border-t border-line bg-paper px-5 pt-2 pb-8 sm:px-7 lg:hidden">
+        <div className="max-h-[calc(100svh-64px)] overflow-y-auto border-t border-line bg-paper px-5 pt-2 pb-8 sm:px-7 lg:hidden">
           <nav>
             {MOBILE_LINKS.map((link) => (
               <MobileItem key={link.label} link={link} onNavigate={() => setOpen(false)} />

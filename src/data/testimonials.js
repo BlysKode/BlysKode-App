@@ -14,7 +14,7 @@ export const TESTIMONIALS = [
     name: 'SEO & Digital Marketing',
     title: 'Measured in Google Search Console',
     quote:
-      'Grew organic impressions from 6.5K to 17K and improved average Google position from 72 to 48 in just three months.',
+      'Grew organic impressions from 6.5K to 17K in three months, measured in Google Search Console.',
     rating: 5,
     href: '/portfolio/seo-digital-marketing',
   },
