@@ -53,6 +53,6 @@ export const FAQS = [
   },
   {
     q: 'How do I start a project with Blyskode?',
-    a: 'Fill out the inquiry form on the contact page with your project details, email blyskode@gmail.com, message Blyskode on WhatsApp, or schedule a call. Blyskode will get back to you within one business day.',
+    a: 'Fill out the inquiry form on the contact page with your project details, email info@blyskode.com, message Blyskode on WhatsApp, or schedule a call. Blyskode will get back to you within one business day.',
   },
 ]

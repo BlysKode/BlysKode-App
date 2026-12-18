@@ -159,7 +159,7 @@ const ORG = {
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/favicon-512.png`, width: 512, height: 512 },
   image: OG_IMAGE,
-  email: 'blyskode@gmail.com',
+  email: 'info@blyskode.com',
   telephone: '+13473667437',
   address: {
     '@type': 'PostalAddress',
