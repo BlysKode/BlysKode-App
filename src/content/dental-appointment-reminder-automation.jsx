@@ -113,10 +113,12 @@ export default function Post() {
         uses. Where a standard platform fits, we set it up properly. Where your patient journey
         needs custom logic, we build it as{' '}
         <Link to="/services/custom-software-development">custom software</Link> with full code
-        ownership, weekly demos and a scoped estimate in one business day. See how the same
-        thinking applies to <Link to="/blog/ai-receptionist-for-home-service-companies">
-          AI receptionists for home service companies
-        </Link>
+        ownership, weekly demos and a scoped estimate in one business day. See our guide to an{' '}
+        <Link to="/blog/ai-receptionist-for-dental-practices">
+          AI receptionist for dental practices
+        </Link>{' '}
+        for overflow and after hours call cover, and how the same thinking applies to{' '}
+        <Link to="/blog/med-spa-booking-automation">med spa booking automation</Link>
         , or <Link to="/contact">tell us where your schedule leaks</Link> and we will map the
         first workflow.
       </p>

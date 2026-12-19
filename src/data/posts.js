@@ -3,6 +3,69 @@
 
 export const POSTS = [
   {
+    slug: 'ai-receptionist-for-dental-practices',
+    title: 'AI Receptionist for Dental Practices: Answer Overflow Calls and Book Patients',
+    seoTitle: 'AI Receptionist for Dental Practices Guide',
+    description:
+      'An AI receptionist for dental practices answers overflow and after hours calls, books patients and hands clinical questions to staff. Setup guide.',
+    excerpt:
+      'The phone rings while your desk checks in a patient, and the new patient caller rings the next practice. Here is how a dental AI receptionist covers overflow, lunch and after hours without replacing your team.',
+    date: '2026-12-19',
+    updated: '2026-12-19',
+    dateLabel: 'December 19, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Dental Practices'],
+    readMins: 7,
+    faqs: [
+      ['What does an AI receptionist do for a dental practice?', 'It answers overflow, lunch cover and after hours calls in your practice name, books routine appointments into your schedule where the integration allows, answers common questions, works recall lists and sends staff a summary of every call.'],
+      ['Will an AI receptionist replace dental front desk staff?', 'No. Most practices use it as overflow and after hours cover so staff can help patients in person, with pain, clinical questions and emergencies handed to a person fast.'],
+      ['Can a dental AI receptionist book into Dentrix, Eaglesoft or Open Dental?', 'Ask each vendor whether it can read live availability and book, move and cancel by provider and appointment type. If direct booking is not available, use a structured callback workflow with confirmation texts.'],
+      ['What privacy checks matter for a dental AI receptionist?', 'A signed Business Associate Agreement, minimal patient data, access control and audit logs, text opt in and opt out, and a clear human escape route for every caller.'],
+    ],
+  },
+  {
+    slug: 'med-spa-booking-automation',
+    title: 'Med Spa Booking Automation: Turn After Hours Consults Into Booked Treatments',
+    seoTitle: 'Med Spa Booking Automation Guide',
+    description:
+      'Med spa booking automation captures after hours consults, takes deposits, confirms by text and recalls clients for repeat treatments. Setup guide.',
+    excerpt:
+      'A consult enquiry answered the next afternoon is usually cold. Here is how med spas reply in minutes, protect high value slots with deposits and bring clients back for repeat treatments automatically.',
+    date: '2026-12-19',
+    updated: '2026-12-19',
+    dateLabel: 'December 19, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Med Spas'],
+    readMins: 7,
+    faqs: [
+      ['What is med spa booking automation?', 'It captures consult enquiries from calls, texts, forms and social messages, offers real slots, takes deposits where your policy requires, confirms by text, backfills cancellations from a waitlist and recalls clients for repeat treatments.'],
+      ['How do deposits reduce med spa no shows?', 'Clients who paid a deposit or left a card on file with clear terms treat the slot as a commitment and reschedule earlier when plans change, giving the waitlist time to refill the slot.'],
+      ['Does booking automation replace Boulevard, Mangomint or Zenoti?', 'No. It sits around your booking and clinical systems, capturing enquiries and sending reminders and recall messages while bookings, records and payments stay where they are.'],
+      ['What should a med spa automate first?', 'Instant after hours consult reply, then deposits for high value slots, two way confirmation with waitlist backfill, consult follow up, and finally repeat treatment recall and membership renewal reminders.'],
+    ],
+  },
+  {
+    slug: 'hvac-after-hours-answering-service',
+    title: 'HVAC After Hours Answering Service: Book No Heat Calls Instead of Voicemail',
+    seoTitle: 'HVAC After Hours Answering Service Guide',
+    description:
+      'An HVAC after hours answering service books no heat emergency calls, texts back missed callers and alerts the on call tech. Compare your options.',
+    excerpt:
+      'A homeowner with no heat rings the next company instead of waiting for a callback. Here is how HVAC shops compare voicemail, text back, AI answering and live services before winter.',
+    date: '2026-12-19',
+    updated: '2026-12-19',
+    dateLabel: 'December 19, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Home Services'],
+    readMins: 7,
+    faqs: [
+      ['What does an HVAC after hours answering service do?', 'It answers or texts back after hours and overflow calls within seconds, triages emergencies using your rules, books visits into your schedule, states any emergency fee before booking and alerts the on call technician.'],
+      ['AI receptionist or live answering service for HVAC?', 'AI answering and text back handle call floods at a predictable monthly cost and book directly. Live services put a person on every call and often bill per minute, which climbs in a cold snap. Many shops run a hybrid.'],
+      ['How should no heat calls be triaged?', 'Ask who is in the home, check the service area and system type, and page the on call tech for true emergencies. A gas smell or carbon monoxide alarm means leaving the house and calling emergency services first.'],
+      ['What should an HVAC company set up before winter?', 'Missed call text back, after hours answering with an emergency and safety script, on call alerts, booking with confirmation texts, and maintenance plan renewal reminders.'],
+    ],
+  },
+  {
     slug: 'ai-receptionist-for-home-service-companies',
     title: 'AI Receptionist for Home Service Companies: Stop Losing Jobs to Missed Calls',
     seoTitle: 'AI Receptionist for HVAC and Plumbing Companies',

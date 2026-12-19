@@ -198,6 +198,15 @@ const ORG = {
     'Azure',
     'Google Cloud',
     'Quality Assurance',
+    'AI Receptionist Setup',
+    'Missed Call Text Back',
+    'Dental Practice Automation',
+    'Med Spa Booking Automation',
+    'Home Services Automation',
+    'Appointment Reminder Automation',
+    'AI Search Optimization',
+    'Generative Engine Optimization',
+    'Answer Engine Optimization',
   ],
   sameAs: [
     'https://www.linkedin.com/company/blyskode',
@@ -523,7 +532,16 @@ function pageNodes(path) {
       if (path.startsWith('/blog/')) {
         const post = POST_BY_SLUG[path.replace('/blog/', '')]
         return [
-          webPageNode(path, `${canonical}#article`),
+          {
+            ...webPageNode(path, `${canonical}#article`),
+            // Answer first passages are the quotable unit for AI answer
+            // engines and voice assistants, so point speakable at the
+            // headline and the article body.
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['h1', '.article-prose'],
+            },
+          },
           {
             '@type': 'BlogPosting',
             '@id': `${canonical}#article`,

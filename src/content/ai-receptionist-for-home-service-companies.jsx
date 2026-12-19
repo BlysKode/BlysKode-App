@@ -120,6 +120,9 @@ export default function Post() {
         <Link to="/services/custom-software-development">custom software</Link> you own outright,
         shipped in weekly demos with a scoped estimate in one business day. Read our guide to{' '}
         <Link to="/blog/ai-automation-for-small-business">AI automation for small business</Link>{' '}
+        and our <Link to="/blog/hvac-after-hours-answering-service">
+          HVAC after hours answering service guide
+        </Link>{' '}
         for the wider picture, or <Link to="/contact">tell us what your phones look like</Link>{' '}
         and we will map the first workflow worth automating.
       </p>

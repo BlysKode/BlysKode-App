@@ -18,8 +18,14 @@ import HireWpDevs from '../content/how-to-hire-wordpress-developers.jsx'
 import AiReceptionist from '../content/ai-receptionist-for-home-service-companies.jsx'
 import DentalReminders from '../content/dental-appointment-reminder-automation.jsx'
 import AiSearch from '../content/ai-search-optimization-geo-aeo.jsx'
+import DentalAiReceptionist from '../content/ai-receptionist-for-dental-practices.jsx'
+import MedSpaBooking from '../content/med-spa-booking-automation.jsx'
+import HvacAfterHours from '../content/hvac-after-hours-answering-service.jsx'
 
 const BODIES = {
+  'ai-receptionist-for-dental-practices': DentalAiReceptionist,
+  'med-spa-booking-automation': MedSpaBooking,
+  'hvac-after-hours-answering-service': HvacAfterHours,
   'ai-receptionist-for-home-service-companies': AiReceptionist,
   'dental-appointment-reminder-automation': DentalReminders,
   'ai-search-optimization-geo-aeo': AiSearch,
