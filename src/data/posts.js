@@ -3,6 +3,132 @@
 
 export const POSTS = [
   {
+    slug: 'real-estate-speed-to-lead-automation',
+    title: 'Real Estate Speed to Lead Automation: Reply in Minutes, Book the Showing',
+    seoTitle: 'Real Estate Speed to Lead Automation Guide',
+    description:
+      'Real estate speed to lead automation replies in minutes, asks two questions, books showings and logs leads in your CRM. Setup and consent guide.',
+    excerpt:
+      'Most brokerages answer web enquiries the next morning, after the buyer booked with someone else. Here is the speed to lead workflow that replies in minutes and books the showing.',
+    date: '2026-12-21',
+    updated: '2026-12-21',
+    dateLabel: 'December 21, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Real Estate'],
+    readMins: 7,
+    faqs: [
+      ['What is speed to lead in real estate?', 'The time between a buyer or seller enquiry and a useful reply that names the property, answers the first question and offers a showing or call slot. December 2026 reporting found most brokerages still take over 24 hours.'],
+      ['How does real estate lead follow up automation work?', 'It replies in the channel the lead used, asks two qualifying questions, books a showing or listing appointment into the assigned agent calendar, logs everything in the CRM and escalates if the agent does not act.'],
+      ['Does speed to lead automation replace Follow Up Boss or kvCORE?', 'No. Your CRM stays the system of record. The workflow connects portal leads, forms, call tracking and calendars to it, respecting your routing rules.'],
+      ['Who builds real estate speed to lead automation?', 'Blyskode builds instant lead reply, qualification, showing booking and CRM logging workflows shipped weekly with weekly demos, a scoped estimate in one business day and 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'tenant-maintenance-portal-automation',
+    title: 'Tenant Maintenance Portal: One Front Door for Every Repair Request',
+    seoTitle: 'Tenant Maintenance Portal Automation Guide',
+    description:
+      'A tenant maintenance portal with photo intake, urgency triage, vendor routing, status updates and owner approvals. For property managers.',
+    excerpt:
+      'Tenants ring again because nobody told them what happened to their repair request. Here is the one front door maintenance workflow that ends chase calls.',
+    date: '2026-12-21',
+    updated: '2026-12-21',
+    dateLabel: 'December 21, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Property Management'],
+    readMins: 7,
+    faqs: [
+      ['What is a tenant maintenance portal?', 'One front door where tenants report repairs with a photo, the system triages urgency, routes the job to a vendor, sends status updates and records owner approval before spend.'],
+      ['Does a maintenance portal replace AppFolio, Buildium or PropertyMe?', 'No. Switch on your current system features first, then automate the gaps around it: triage rules, vendor chase, owner approval reminders, tenant updates and invoice matching.'],
+      ['How do owner approvals stop delaying repairs?', 'Pre agreed thresholds, quote and photos in one message, one tap approve or decline, a single reminder and a timestamped trail against the property.'],
+      ['Who builds property management maintenance automation?', 'Blyskode builds photo intake, triage, vendor routing, tenant updates and owner approval workflows around your current property system, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'ai-intake-for-law-firms',
+    title: 'AI Intake for Law Firms: Answer After Hours, Book Consultations, File the Summary',
+    seoTitle: 'AI Intake for Law Firms Guide',
+    description:
+      'AI intake for law firms answers overflow calls, collects conflict names, books consultations and files summaries. No legal advice. Compare routes.',
+    excerpt:
+      'Only 40 percent of firms answered the phone in Clio mystery shop research. Here is how AI intake covers after hours calls without ever giving legal advice.',
+    date: '2026-12-21',
+    updated: '2026-12-21',
+    dateLabel: 'December 21, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Law Firms'],
+    readMins: 7,
+    faqs: [
+      ['What does AI intake do for a law firm?', 'It answers overflow and after hours calls with clear disclosure, collects practice area facts and conflict check names, books the consultation and files a summary into your practice system. It never gives legal advice.'],
+      ['Built in, standalone or custom intake: which fits a small firm?', 'Built in or standalone if unanswered calls are the bottleneck. Custom workflow if incomplete intake, rekeying, conflict delays and unsigned retainers are the bottleneck.'],
+      ['How do conflict checks work with AI intake?', 'The assistant collects caller and opposing party names and holds the consultation as provisional until a human runs the conflict check. No merits assessment, no outcome promises.'],
+      ['Who builds custom law firm intake automation?', 'Blyskode builds overflow intake around your exact script, filing into Clio, MyCase, Lawmatics or Filevine, with urgent escalation to a named human and 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'production-ready-mvp-checklist',
+    title: 'Production Ready MVP Checklist: Finish Your AI Built App for Real Users',
+    seoTitle: 'Production Ready MVP Checklist for Founders',
+    description:
+      'A production ready MVP checklist for founders: auth, tenancy, secrets, Stripe billing, backups, monitoring and deployment before real users arrive.',
+    excerpt:
+      'Your AI built demo works, but it cannot charge money safely yet. Here is the production ready MVP checklist that turns a demo into a product real customers can pay for, without a rewrite.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    dateLabel: 'December 20, 2026',
+    author: 'Blyskode Team',
+    tags: ['MVP Development', 'SaaS Startups'],
+    readMins: 7,
+    faqs: [
+      ['How do I make an AI built MVP production ready?', 'Freeze features, then fix data ownership and authorisation on the server, move secrets out of the browser, complete billing with verified webhooks, add admin basics, tested backups, error tracking and a repeatable deploy and rollback process.'],
+      ['Does a vibe coded app need a full rewrite before launch?', 'Usually not. Most prototypes need hardening, not rewriting, if the data model is understandable and another developer can run and deploy the app. A rewrite is for when the core workflow or data model itself is wrong.'],
+      ['What breaks first when real users join an AI built app?', 'Authorisation and tenancy, because demos are tested with one account. The second user often exposes records everyone can see, billing state that never updates, and admin tasks that need database edits by hand.'],
+      ['Who can finish my MVP for production?', 'Blyskode runs production hardening for founders: one core workflow plus auth, billing, admin and deployment basics, shipped weekly with weekly demos, a scoped estimate in one business day and 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'fractional-devops-for-saas-startups',
+    title: 'Fractional DevOps for SaaS Startups: Ship While You Hire',
+    seoTitle: 'Fractional DevOps for SaaS Startups Guide',
+    description:
+      'Fractional DevOps for SaaS startups covers CI CD, Terraform, cloud cost and monitoring part time, so releases stop waiting on one hire. Compare options.',
+    excerpt:
+      'Releases waiting on a DevOps hire that takes months to find? Here is how fractional DevOps covers pipelines, cloud cost and incident cover part time, and when a full time hire finally makes sense.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    dateLabel: 'December 20, 2026',
+    author: 'Blyskode Team',
+    tags: ['Cloud and DevOps', 'SaaS Startups'],
+    readMins: 7,
+    faqs: [
+      ['What is fractional DevOps?', 'Senior platform engineering part time on a retainer: CI CD pipelines, infrastructure as code, cloud cost control, observability, security basics and release cover, without a full time hire.'],
+      ['Fractional DevOps or full time DevOps hire for a startup?', 'Fractional fits spiky platform work and starts in days, while senior DevOps hiring commonly takes months. Hire full time when infrastructure work is continuous or compliance needs dedicated ownership. Many teams start fractional and hand over later.'],
+      ['Does a small SaaS team need Kubernetes?', 'Only when service count, scaling needs or a platform team justify operating it. Small teams often save money and engineer time with simpler managed containers, good pipelines and backups, plus an upgrade path.'],
+      ['Who provides fractional DevOps for SaaS startups?', 'Blyskode covers cloud and DevOps alongside product engineering: AWS, EKS, Terraform, GitOps, CI CD, observability and cloud cost audits, with weekly demos and a scoped estimate in one business day.'],
+    ],
+  },
+  {
+    slug: 'shopify-automation-support-returns',
+    title: 'Shopify Automation for Support, Returns and Abandoned Carts',
+    seoTitle: 'Shopify Automation Guide for Growing Brands',
+    description:
+      'Shopify automation for abandoned cart recovery, order status support, self serve returns and inventory sync. What growing ecommerce brands set up first.',
+    excerpt:
+      'Same ticket all day, returns eating the week, carts abandoned at night. Here are the five Shopify automation workflows growing brands set up first, and where custom software beats another app.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    dateLabel: 'December 20, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Ecommerce'],
+    readMins: 7,
+    faqs: [
+      ['What Shopify automation should a growing store set up first?', 'Abandoned checkout recovery, then order status self serve, a self serve returns portal, inventory sync, and finally one operations board for orders, returns and support exceptions.'],
+      ['How does abandoned cart recovery work on Shopify?', 'Shopify can email shoppers a link back to an unfinished checkout once the automation is on in Shopify Messaging. A reminder, then a worry answering message, then a small incentive only if margins allow.'],
+      ['Can AI answer Shopify support questions safely?', 'Yes, with guardrails: answer only from store data and policies, admit uncertainty, and hand over to a person with full context for refunds, damage and anything unusual.'],
+      ['Who builds custom Shopify automation?', 'Blyskode builds cart recovery flows, support assistants with human handoff, returns portals, inventory sync and operations dashboards around your store, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+  {
     slug: 'ai-receptionist-for-dental-practices',
     title: 'AI Receptionist for Dental Practices: Answer Overflow Calls and Book Patients',
     seoTitle: 'AI Receptionist for Dental Practices Guide',

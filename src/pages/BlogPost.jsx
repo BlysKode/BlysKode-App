@@ -21,8 +21,20 @@ import AiSearch from '../content/ai-search-optimization-geo-aeo.jsx'
 import DentalAiReceptionist from '../content/ai-receptionist-for-dental-practices.jsx'
 import MedSpaBooking from '../content/med-spa-booking-automation.jsx'
 import HvacAfterHours from '../content/hvac-after-hours-answering-service.jsx'
+import ProductionReadyMvp from '../content/production-ready-mvp-checklist.jsx'
+import FractionalDevops from '../content/fractional-devops-for-saas-startups.jsx'
+import ShopifyAutomation from '../content/shopify-automation-support-returns.jsx'
+import RealEstateSpeed from '../content/real-estate-speed-to-lead-automation.jsx'
+import TenantMaintenance from '../content/tenant-maintenance-portal-automation.jsx'
+import LawIntake from '../content/ai-intake-for-law-firms.jsx'
 
 const BODIES = {
+  'real-estate-speed-to-lead-automation': RealEstateSpeed,
+  'tenant-maintenance-portal-automation': TenantMaintenance,
+  'ai-intake-for-law-firms': LawIntake,
+  'production-ready-mvp-checklist': ProductionReadyMvp,
+  'fractional-devops-for-saas-startups': FractionalDevops,
+  'shopify-automation-support-returns': ShopifyAutomation,
   'ai-receptionist-for-dental-practices': DentalAiReceptionist,
   'med-spa-booking-automation': MedSpaBooking,
   'hvac-after-hours-answering-service': HvacAfterHours,

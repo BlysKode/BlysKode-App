@@ -79,7 +79,12 @@ export default function Post() {
       </p>
       <p>
         If your cloud bill has been climbing and you&apos;re not sure why, send us your setup and
-        we&apos;ll reply within 24 hours with where the savings are.
+        we&apos;ll reply within 24 hours with where the savings are. Teams without a platform
+        hire can read how{' '}
+        <a href="/blog/fractional-devops-for-saas-startups">
+          fractional DevOps for SaaS startups
+        </a>{' '}
+        covers this part time.
       </p>
       <p>
         <strong>Sources:</strong> Flexera 2026 State of the Cloud Report; provider pricing

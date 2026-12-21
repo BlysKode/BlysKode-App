@@ -109,7 +109,10 @@ export default function Post() {
         feature set that proves your idea, then design, build, and launch a production-ready first
         version with a clear, fixed scope and no hidden costs. If you are planning a SaaS product,{' '}
         <Link to="/contact">tell us what you are building</Link> and we will reply within 24 hours
-        with a practical plan and an honest estimate.
+        with a practical plan and an honest estimate. Already have an AI built demo? Start with
+        our{' '}
+        <Link to="/blog/production-ready-mvp-checklist">production ready MVP checklist</Link>{' '}
+        before paying for a rewrite.
       </p>
       <p>
         <strong>Sources:</strong> Industry SaaS and MVP development pricing guides and cost
