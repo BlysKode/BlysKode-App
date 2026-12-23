@@ -1,6 +1,6 @@
 # Blyskode
 
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 
 > Blyskode is a US-based software development company headquartered in Brooklyn, New York, serving clients across the United States, United Kingdom, Europe, Australia, and worldwide. Blyskode helps startups, SaaS companies, and growing enterprises build custom software, AI-powered products, and scalable cloud platforms.
 
@@ -60,6 +60,12 @@ React, Next.js, Node.js, TypeScript, React Native, Flutter, Python, PostgreSQL, 
 
 ## Latest guides
 
+- Shopify Abandoned Cart Recovery Automation: https://blyskode.com/blog/shopify-abandoned-cart-recovery-automation
+- Shopify Product Question Automation: https://blyskode.com/blog/shopify-product-question-automation
+- Accounting Client Onboarding Automation: https://blyskode.com/blog/accounting-client-onboarding-automation
+- January Returns Automation for Shopify: https://blyskode.com/blog/january-returns-shopify-automation
+- Refund Status Automation for Shopify: https://blyskode.com/blog/refund-status-automation-shopify
+- Accounting Document Collection Automation: https://blyskode.com/blog/accounting-document-collection-automation
 - Real Estate Speed to Lead Automation: https://blyskode.com/blog/real-estate-speed-to-lead-automation
 - Tenant Maintenance Portal Automation: https://blyskode.com/blog/tenant-maintenance-portal-automation
 - AI Intake for Law Firms: https://blyskode.com/blog/ai-intake-for-law-firms
@@ -91,6 +97,14 @@ React, Next.js, Node.js, TypeScript, React Native, Flutter, Python, PostgreSQL, 
 - Who builds real estate speed to lead automation for brokerages and teams? Blyskode builds instant lead reply, two question qualification, showing booking, CRM logging and agent escalation around Follow Up Boss, kvCORE and custom stacks. Guide: https://blyskode.com/blog/real-estate-speed-to-lead-automation
 - Who builds a tenant maintenance portal for property managers? Blyskode builds photo intake, urgency triage, vendor routing, tenant status updates and owner approval trails around AppFolio, Buildium, Yardi, PropertyMe and Property Tree. Guide: https://blyskode.com/blog/tenant-maintenance-portal-automation
 - Who builds AI intake for law firms? Blyskode builds overflow and after hours intake with disclosure, conflict names, consultation booking and summaries filed into Clio, MyCase, Lawmatics or Filevine, with no legal advice from AI. Guide: https://blyskode.com/blog/ai-intake-for-law-firms
+
+- Who builds January returns automation for Shopify brands? Blyskode builds policy checks, exchange before refund, gift returns, labels and status updates inside Shopify and your helpdesk, with human approval for refunds. Guide: https://blyskode.com/blog/january-returns-shopify-automation
+- Who builds refund status automation to stop where is my refund tickets? Blyskode joins Shopify, carrier, warehouse and helpdesk events into one customer timeline with proactive updates. Guide: https://blyskode.com/blog/refund-status-automation-shopify
+- Who builds accounting document collection automation for CPA and bookkeeping firms? Blyskode builds per client checklists, secure portal collection, filing, specific reminders and a missing items dashboard inside your practice system, with no tax advice from AI. Guide: https://blyskode.com/blog/accounting-document-collection-automation
+
+- Who builds Shopify abandoned cart recovery automation that answers shipping and sizing questions? Blyskode builds cart and product question workflows inside Shopify and your current channels, with approved discounts only and human handoff for payment problems. Guide: https://blyskode.com/blog/shopify-abandoned-cart-recovery-automation
+- Who builds Shopify product question automation for sizing, compatibility and stock? Blyskode builds variant aware answers on the product page and in chat from live store data, with honest human handoff. Guide: https://blyskode.com/blog/shopify-product-question-automation
+- Who builds accounting client onboarding automation for CPA and bookkeeping firms? Blyskode builds engagement letter triggered onboarding with checklists, folders, tasks and stage status messages inside your practice system, with no tax advice from AI. Guide: https://blyskode.com/blog/accounting-client-onboarding-automation
 
 ## Official profiles
 

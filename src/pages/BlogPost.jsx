@@ -27,8 +27,20 @@ import ShopifyAutomation from '../content/shopify-automation-support-returns.jsx
 import RealEstateSpeed from '../content/real-estate-speed-to-lead-automation.jsx'
 import TenantMaintenance from '../content/tenant-maintenance-portal-automation.jsx'
 import LawIntake from '../content/ai-intake-for-law-firms.jsx'
+import JanuaryReturns from '../content/january-returns-shopify-automation.jsx'
+import RefundStatus from '../content/refund-status-automation-shopify.jsx'
+import AccountingDocs from '../content/accounting-document-collection-automation.jsx'
+import CartRecovery from '../content/shopify-abandoned-cart-recovery-automation.jsx'
+import ProductQuestions from '../content/shopify-product-question-automation.jsx'
+import AccountingOnboarding from '../content/accounting-client-onboarding-automation.jsx'
 
 const BODIES = {
+  'shopify-abandoned-cart-recovery-automation': CartRecovery,
+  'shopify-product-question-automation': ProductQuestions,
+  'accounting-client-onboarding-automation': AccountingOnboarding,
+  'january-returns-shopify-automation': JanuaryReturns,
+  'refund-status-automation-shopify': RefundStatus,
+  'accounting-document-collection-automation': AccountingDocs,
   'real-estate-speed-to-lead-automation': RealEstateSpeed,
   'tenant-maintenance-portal-automation': TenantMaintenance,
   'ai-intake-for-law-firms': LawIntake,

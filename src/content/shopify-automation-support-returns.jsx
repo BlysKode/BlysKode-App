@@ -67,7 +67,9 @@ export default function Post() {
         customer completes alone, with status updates sent automatically at each stage. Your team
         sees exceptions only, such as damaged items or exchanges that need advice. Clear policy
         shown before purchase also reduces returns themselves, because shoppers order the right
-        size or variant first time.
+        size or variant first time. For the seasonal wave, see our{' '}
+        <Link to="/blog/january-returns-shopify-automation">January returns automation</Link> and{' '}
+        <Link to="/blog/refund-status-automation-shopify">refund status automation</Link> guides.
       </p>
 
       <h2>When do inventory and operations need automation?</h2>

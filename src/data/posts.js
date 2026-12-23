@@ -3,6 +3,133 @@
 
 export const POSTS = [
   {
+    slug: 'shopify-abandoned-cart-recovery-automation',
+    title: 'Shopify Abandoned Cart Recovery: Answer the Question That Stopped Them',
+    seoTitle: 'Shopify Abandoned Cart Recovery Automation Guide',
+    description:
+      'Shopify abandoned cart recovery that answers shipping, delivery, sizing and stock questions from live store data, with approved discounts only.',
+    excerpt:
+      'A cart reminder that cannot answer the shipping or delivery question repeats the original problem. Here is the conversational recovery workflow.',
+    date: '2026-12-23',
+    updated: '2026-12-23',
+    dateLabel: 'December 23, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Ecommerce'],
+    readMins: 7,
+    faqs: [
+      ['How does Shopify abandoned cart recovery automation work?', 'It reads the cart, answers shipping cost, delivery date, sizing and stock questions from live store data in chat, SMS or email, offers only the owner approved discount and sends a checkout link.'],
+      ['Why do shoppers abandon Shopify carts?', 'Reported Baymard research names extra costs, slow delivery, trust, forced account creation and returns policy among non browsing abandoners. Each reason needs a different answer, not the same discount.'],
+      ['Should cart recovery offer a discount to everyone?', 'No. Answer the objection first, apply only the approved offer where policy allows, and send discount exceptions, payment problems and complaints to a named human.'],
+      ['Who builds Shopify abandoned cart recovery automation?', 'Blyskode builds cart and product question workflows inside Shopify and your current channels, shipped weekly with weekly demos and 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'shopify-product-question-automation',
+    title: 'Shopify Product Question Automation: Sizing, Compatibility and Stock Answers',
+    seoTitle: 'Shopify Product Question Automation Guide',
+    description:
+      'Shopify product question automation answers sizing, compatibility, variant stock and delivery questions from live data, with honest human handoff.',
+    excerpt:
+      'True to size, will it fit, will it arrive in time: product questions are revenue tickets. Here is the decision point workflow that answers them.',
+    date: '2026-12-23',
+    updated: '2026-12-23',
+    dateLabel: 'December 23, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Ecommerce'],
+    readMins: 7,
+    faqs: [
+      ['What is Shopify product question automation?', 'A workflow that answers sizing, compatibility, variant stock, shipping and delivery questions from live store data on the product page and in chat, with human handoff when data cannot answer.'],
+      ['Where should product answers live?', 'On the page at the decision point first, such as delivery estimate near add to cart and sizing beside size options, then in chat for postcode, model and deadline follow ups.'],
+      ['What should stay human in product question automation?', 'Complaints, disputes, refund decisions, discount exceptions, payment problems and any answer the data cannot support. Card details are never collected in chat.'],
+      ['Who builds Shopify product question automation?', 'Blyskode builds variant aware product question workflows inside Shopify and your current channels, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'accounting-client-onboarding-automation',
+    title: 'Accounting Client Onboarding Automation: Signed Letter to Ready for Prep',
+    seoTitle: 'Accounting Client Onboarding Automation Guide',
+    description:
+      'Accounting client onboarding automation triggered by the signed engagement letter: welcome, checklist, folders, tasks and stage status messages.',
+    excerpt:
+      'A signed engagement letter followed by silence is a workflow gap. Here is the onboarding and status system to set up before January.',
+    date: '2026-12-23',
+    updated: '2026-12-23',
+    dateLabel: 'December 23, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Accounting Firms'],
+    readMins: 7,
+    faqs: [
+      ['What is accounting client onboarding automation?', 'A workflow triggered by the signed engagement letter that sends the welcome message, creates a per client checklist, folders and team tasks with owners, and sends stage status updates to filed.'],
+      ['How do status messages reduce where is my return calls?', 'Clients receive a short update at each real stage, documents received, in preparation, in review, ready to sign and filed, with missing items named specifically and a secure portal link.'],
+      ['Does onboarding automation replace TaxDome, Canopy or Karbon?', 'No. Switch on your practice suite first, then automate the gaps: letter triggers, checklist standards, life changes logic, stage messages and a partner stuck client view.'],
+      ['Who builds accounting onboarding automation for CPA firms?', 'Blyskode builds onboarding and status workflows inside your practice system with secure portal collection and no tax advice from AI, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'january-returns-shopify-automation',
+    title: 'January Returns Automation for Shopify: Exchange Before Refund',
+    seoTitle: 'January Returns Automation for Shopify Guide',
+    description:
+      'January returns automation for Shopify: policy checks, exchange before refund, gift returns, labels and status updates with human approval.',
+    excerpt:
+      'December sells the gift, January decides whether it becomes a kept sale or a refund queue. Here is the returns workflow to ready before the wave.',
+    date: '2026-12-22',
+    updated: '2026-12-22',
+    dateLabel: 'December 22, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Ecommerce'],
+    readMins: 7,
+    faqs: [
+      ['How do Shopify brands prepare for January returns?', 'Write the policy matrix, switch on self serve returns, test the gift return path, check exchange stock behaviour, prepare status messages and decide who approves refunds and exceptions each day.'],
+      ['How does exchange before refund work?', 'When a customer selects a fit related reason, show available sizes or variants and store credit where policy allows before the refund path, check stock honestly and never hide the refund option.'],
+      ['What should stay human in returns automation?', 'Refund approval, partial refunds, damaged claims, suspected abuse, address changes after dispatch and policy exceptions. Automation collects evidence and proposes the next step.'],
+      ['Who builds Shopify January returns automation?', 'Blyskode builds returns and order status workflows inside Shopify and your helpdesk, shipped weekly with weekly demos, a scoped estimate in one business day and 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'refund-status-automation-shopify',
+    title: 'Refund Status Automation: Stop Where Is My Refund Tickets',
+    seoTitle: 'Refund Status Automation for Shopify Guide',
+    description:
+      'Refund status automation for Shopify shows received, inspected, approved and sent steps with proactive updates, so refund tickets stop.',
+    excerpt:
+      'Where is my refund is an uncertainty ticket, not a complaint. Here is the status timeline that answers it before the customer has to ask.',
+    date: '2026-12-22',
+    updated: '2026-12-22',
+    dateLabel: 'December 22, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Ecommerce'],
+    readMins: 7,
+    faqs: [
+      ['What is refund status automation?', 'A customer timeline joining Shopify, carrier, warehouse and helpdesk events: return started, parcel received, inspected, refund approved, refund sent and bank timing, with proactive updates at each step.'],
+      ['How does refund status visibility reduce tickets?', 'Customers who can see progress rarely open a second channel. Event based updates sent before the customer asks remove the uncertainty that creates repeat contacts.'],
+      ['Should AI decide refunds?', 'No. Status comes from system records and refunds or exceptions stay with a named human. AI can phrase updates and summarise cases, never invent a refund date or stock level.'],
+      ['Who builds refund status automation for Shopify brands?', 'Blyskode connects Shopify, returns, carrier events and your helpdesk into one timeline with human approval for money, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'accounting-document-collection-automation',
+    title: 'Accounting Document Collection Automation for Tax Season',
+    seoTitle: 'Accounting Document Collection Automation Guide',
+    description:
+      'Accounting document collection automation: per client checklists, secure portal uploads, filing, specific reminders and a missing items dashboard.',
+    excerpt:
+      'Tax season stalls on chasing, not preparation. Here is the document collection workflow to set up before January, with human review for uncertain files.',
+    date: '2026-12-22',
+    updated: '2026-12-22',
+    dateLabel: 'December 22, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Accounting Firms'],
+    readMins: 7,
+    faqs: [
+      ['What is accounting document collection automation?', 'Per client checklists from last year plus life changes, secure portal uploads, document identification and filing, reminders naming exactly what is missing, status updates and a missing items dashboard.'],
+      ['Does it replace TaxDome, Canopy or Karbon?', 'No. Switch on your practice suite features first, then automate the gaps: checklist generation, classification, renaming, reconciliation and handoffs into tax preparation software.'],
+      ['Is client document automation secure?', 'Only with a security baseline: secure portal only, staff multi factor authentication, encryption, least privilege access, audit logs and reminders that never contain tax data or ask for email attachments.'],
+      ['Who builds document collection automation for CPA firms?', 'Blyskode builds the workflow inside your current practice system with human review for uncertain documents and no tax advice from AI, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+
+  {
     slug: 'real-estate-speed-to-lead-automation',
     title: 'Real Estate Speed to Lead Automation: Reply in Minutes, Book the Showing',
     seoTitle: 'Real Estate Speed to Lead Automation Guide',
