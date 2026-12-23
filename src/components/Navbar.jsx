@@ -22,16 +22,15 @@ const HIRE_MENU = HIRE_LIST.map((r) => ({
 // footer, so every page stays reachable from every page.
 const LINKS = [
   { label: 'Services', to: '/services', menu: SERVICE_MENU, footer: 'View all services' },
-  { label: 'Hire', to: '/hire-developers', menu: HIRE_MENU, footer: 'View all roles' },
-  { label: 'Work', to: '/#work' },
+  { label: 'Hire talent', to: '/hire-developers', menu: HIRE_MENU, footer: 'View all roles' },
+  { label: 'Our work', to: '/portfolio' },
   { label: 'Why us', to: '/#why' },
-  { label: 'Programs', to: '/#programs' },
   { label: 'Process', to: '/#process' },
 ]
 
 const MOBILE_LINKS = [
   ...LINKS,
-  { label: 'Case studies', to: '/portfolio' },
+  { label: 'Programs', to: '/#programs' },
   { label: 'About', to: '/about' },
   { label: 'Blog', to: '/blog' },
   { label: 'FAQ', to: '/#faq' },
@@ -239,12 +238,12 @@ export default function Navbar() {
     <header
       /* Above the floating WhatsApp button (z-60), so the open mobile sheet
          is not punctured by it. */
-      className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-[rgba(1,1,2,0.72)] backdrop-blur-[14px]"
+      className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-[rgba(8,8,18,0.88)] backdrop-blur-[14px]"
     >
-      <div className="shell flex h-16 items-center gap-3 sm:gap-7">
+      <div className="shell flex h-[76px] items-center gap-3 sm:gap-7">
         <Brand registered className="[&_sup]:hidden sm:[&_sup]:inline" />
 
-        <nav aria-label="Main" className="ml-2 hidden items-center gap-[22px] lg:flex xl:ml-[18px] xl:gap-[26px]">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-6 lg:flex xl:gap-9">
           {LINKS.map((link) =>
             link.menu ? (
               <MegaMenu key={link.label} link={link} />
@@ -252,7 +251,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.to}
-                className="px-0.5 py-2.5 text-[15px] font-medium text-muted transition-colors hover:text-white"
+                className="px-0.5 py-2.5 text-[15px] font-medium text-ink-soft transition-colors hover:text-white"
               >
                 {link.label}
               </Link>
@@ -273,10 +272,7 @@ export default function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-5">
-          <span className="hidden text-[13px] text-faint 2xl:inline">
-            Brooklyn, NY · Remote team
-          </span>
-          <a href={CALL_URL} target="_blank" rel="noreferrer" className="btn btn-grad px-3.5 text-[14px] sm:px-[22px] sm:text-[15px]">
+          <a href={CALL_URL} target="_blank" rel="noreferrer" className="btn btn-secondary px-3.5 text-[14px] sm:px-[22px] sm:text-[15px]">
             <span className="min-[380px]:hidden">Call us</span>
             <span className="hidden min-[380px]:inline">Book a call</span>
             <span className="arrow hidden sm:inline" aria-hidden="true">↗</span>
@@ -305,7 +301,7 @@ export default function Navbar() {
       />
 
       {open && (
-        <div className="max-h-[calc(100svh-64px)] overflow-y-auto border-t border-line bg-paper px-5 pt-2 pb-8 sm:px-7 lg:hidden">
+        <div className="max-h-[calc(100svh-76px)] overflow-y-auto border-t border-line bg-paper px-5 pt-2 pb-8 sm:px-7 lg:hidden">
           <nav>
             {MOBILE_LINKS.map((link) => (
               <MobileItem key={link.label} link={link} onNavigate={() => setOpen(false)} />

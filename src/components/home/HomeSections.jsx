@@ -86,7 +86,7 @@ export function Work() {
           kicker="What we build"
           note="The four projects we are asked for most. Each one has to pay for itself, in hours saved or revenue won."
         >
-          Built to make money, not slide decks
+          What could we build for you?
         </SecHead>
 
         <p className="filter-line">
@@ -366,8 +366,8 @@ export function Proof() {
   return (
     <section id="case-studies" className="sec">
       <div className="shell">
-        <SecHead kicker="Case studies" note="Real client projects, with the numbers we are allowed to share.">
-          Recent work, still running
+        <SecHead kicker="Case studies" note="Explore the decisions behind each build and the results our clients saw.">
+          Selected client work
         </SecHead>
         <div className="proof">
           {FEATURED.map(([slug, metric, label]) => {
