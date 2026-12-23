@@ -56,7 +56,7 @@ export default function PageHeader({
         )}
 
         <h1
-          className={`ph-item mt-4 max-w-[22ch] text-[1.9rem] leading-[1.16] tracking-[-0.02em] sm:mt-5 sm:text-[2.4rem] lg:text-[2.75rem] ${
+          className={`ph-item mt-4 max-w-[22ch] text-[1.9rem] leading-[1.16] tracking-[-0.045em] sm:mt-5 sm:text-[3rem] lg:text-[3.75rem] ${
             align === 'center' ? 'mx-auto' : ''
           }`}
         >

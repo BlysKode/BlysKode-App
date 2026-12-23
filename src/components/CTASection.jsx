@@ -4,7 +4,7 @@ import ProjectForm, { CONTACT_EMAIL } from './ProjectForm'
 const CALL_URL = 'https://calendly.com/blyskode/30min'
 
 const PROMISES = [
-  'Reply from an engineer, not a sales inbox',
+  'A direct reply from an engineer',
   'Written scope and honest estimate in 1 business day',
   'Happy to sign an NDA before you share details',
 ]
@@ -19,12 +19,12 @@ export default function CTASection({ titleAs: Title = 'h2', detailed = false }) 
     <section id="contact" className="relative overflow-hidden pt-16 sm:pt-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-[-10%] bottom-[-35%] h-[70%] bg-[radial-gradient(50%_100%_at_50%_100%,rgba(0,194,232,0.24),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-[-10%] bottom-[-35%] h-[70%] bg-[radial-gradient(50%_100%_at_50%_100%,rgba(172,146,255,0.24),transparent_70%)]"
       />
       <div className="shell relative grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <span className="mono-label">{detailed ? 'Contact' : 'Start a project'}</span>
-          <Title className="mt-4 text-[26px] leading-[1.25] sm:text-[32px]">
+          <Title className="mt-4 text-[36px] leading-[1.08] tracking-[-0.045em] sm:text-[54px]">
             {detailed ? (
               <>
                 Tell us what you are building.

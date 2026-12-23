@@ -394,7 +394,7 @@ export default function ProjectForm() {
           </div>
 
           <label className="flex cursor-pointer items-start gap-3 text-[14px] text-ink-soft">
-            <input type="checkbox" checked={form.nda} onChange={set('nda')} className="mt-0.5 size-[18px] shrink-0 accent-[#00c2e8]" />
+            <input type="checkbox" checked={form.nda} onChange={set('nda')} className="mt-0.5 size-[18px] shrink-0 accent-[#b9a7ff]" />
             Send me an NDA before I share more detail
           </label>
 
