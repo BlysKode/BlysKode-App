@@ -12,6 +12,22 @@ export default function Post() {
         named human. The reminder opens the conversation. The answer closes the order.
       </p>
       <p>
+        <strong>Update, 23 December 2026:</strong> Shopify now requires approval for all four
+        protected customer fields, name, email, phone and address, before an app can read the
+        abandoned checkout recovery URL. The change started on 1 December 2026 for public apps
+        and applies to all other apps from 1 January 2027. Without that access, GraphQL queries
+        selecting the recovery URL fail, while REST responses and webhook payloads quietly leave
+        the link out, so an app based recovery email or text can go out without a working
+        complete your order link. Partner custom apps built for one store already have all four
+        fields by default, merchant created Dev Dashboard apps need a Grow plan or higher, and
+        Shopify native recovery emails are not the affected route. Test your own recovery email
+        and webhook payload before January. Source:{' '}
+        <a href="https://shopify.dev/changelog/posts/abandonedcheckouturl-now-requires-level-2-protected-customer-data-access">
+          Shopify developer changelog
+        </a>
+        .
+      </p>
+      <p>
         Most cart leaks start before checkout as an unanswered objection. Baymard research reported
         in December 2026 guides puts average documented cart abandonment at 70.22 percent across
         studies, and among shoppers who left for a reason other than browsing, extra costs were
