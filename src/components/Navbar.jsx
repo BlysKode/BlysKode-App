@@ -196,6 +196,7 @@ function MobileItem({ link, onNavigate }) {
 /* ---------------------------------------------------------------- component */
 
 export default function Navbar() {
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [stuck, setStuck] = useState(false)
   const progress = useRef(null)
@@ -237,7 +238,7 @@ export default function Navbar() {
     <header
       /* Above the floating WhatsApp button (z-60), so the open mobile sheet
          is not punctured by it. */
-      className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-[rgba(3,6,16,0.8)] backdrop-blur-[14px]"
+      className={`fixed inset-x-0 top-0 z-[70] border-b border-line bg-[rgba(3,6,16,0.8)] backdrop-blur-[14px] ${pathname === '/' ? 'studio-nav' : ''}`}
     >
       <div className="shell flex h-[76px] items-center gap-3 sm:gap-7">
         <Brand registered className="[&_sup]:hidden sm:[&_sup]:inline" />

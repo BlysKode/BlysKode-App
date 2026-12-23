@@ -1,76 +1,14 @@
+import { Suspense } from 'react'
 import { useParams, Navigate, Link } from 'react-router-dom'
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 import Breadcrumbs from '../components/Breadcrumbs'
 import PageCTA from '../components/PageCTA'
 import { POSTS, POST_BY_SLUG } from '../data/posts'
-import AiAutomation from '../content/ai-automation-for-small-business.jsx'
-import AppCost from '../content/cost-to-build-a-mobile-app.jsx'
-import CloudCosts from '../content/reduce-cloud-costs.jsx'
-import FullStack from '../content/what-is-full-stack-development.jsx'
-import RnVsFlutter from '../content/react-native-vs-flutter.jsx'
-import StaffAug from '../content/staff-augmentation-vs-outsourcing.jsx'
-import HireCompany from '../content/how-to-hire-a-software-development-company.jsx'
-import SaasMvpCost from '../content/cost-to-build-a-saas-mvp.jsx'
-import OffshoreVsUs from '../content/offshore-vs-us-software-development.jsx'
-import WebsiteCost from '../content/how-much-does-a-website-cost.jsx'
-import HireMobileDevs from '../content/how-to-hire-mobile-app-developers.jsx'
-import HireWpDevs from '../content/how-to-hire-wordpress-developers.jsx'
-import AiReceptionist from '../content/ai-receptionist-for-home-service-companies.jsx'
-import DentalReminders from '../content/dental-appointment-reminder-automation.jsx'
-import AiSearch from '../content/ai-search-optimization-geo-aeo.jsx'
-import DentalAiReceptionist from '../content/ai-receptionist-for-dental-practices.jsx'
-import MedSpaBooking from '../content/med-spa-booking-automation.jsx'
-import HvacAfterHours from '../content/hvac-after-hours-answering-service.jsx'
-import ProductionReadyMvp from '../content/production-ready-mvp-checklist.jsx'
-import FractionalDevops from '../content/fractional-devops-for-saas-startups.jsx'
-import ShopifyAutomation from '../content/shopify-automation-support-returns.jsx'
-import RealEstateSpeed from '../content/real-estate-speed-to-lead-automation.jsx'
-import TenantMaintenance from '../content/tenant-maintenance-portal-automation.jsx'
-import LawIntake from '../content/ai-intake-for-law-firms.jsx'
-import JanuaryReturns from '../content/january-returns-shopify-automation.jsx'
-import RefundStatus from '../content/refund-status-automation-shopify.jsx'
-import AccountingDocs from '../content/accounting-document-collection-automation.jsx'
-import CartRecovery from '../content/shopify-abandoned-cart-recovery-automation.jsx'
-import ProductQuestions from '../content/shopify-product-question-automation.jsx'
-import AccountingOnboarding from '../content/accounting-client-onboarding-automation.jsx'
 
-const BODIES = {
-  'shopify-abandoned-cart-recovery-automation': CartRecovery,
-  'shopify-product-question-automation': ProductQuestions,
-  'accounting-client-onboarding-automation': AccountingOnboarding,
-  'january-returns-shopify-automation': JanuaryReturns,
-  'refund-status-automation-shopify': RefundStatus,
-  'accounting-document-collection-automation': AccountingDocs,
-  'real-estate-speed-to-lead-automation': RealEstateSpeed,
-  'tenant-maintenance-portal-automation': TenantMaintenance,
-  'ai-intake-for-law-firms': LawIntake,
-  'production-ready-mvp-checklist': ProductionReadyMvp,
-  'fractional-devops-for-saas-startups': FractionalDevops,
-  'shopify-automation-support-returns': ShopifyAutomation,
-  'ai-receptionist-for-dental-practices': DentalAiReceptionist,
-  'med-spa-booking-automation': MedSpaBooking,
-  'hvac-after-hours-answering-service': HvacAfterHours,
-  'ai-receptionist-for-home-service-companies': AiReceptionist,
-  'dental-appointment-reminder-automation': DentalReminders,
-  'ai-search-optimization-geo-aeo': AiSearch,
-  'how-to-hire-wordpress-developers': HireWpDevs,
-  'how-to-hire-mobile-app-developers': HireMobileDevs,
-  'how-much-does-a-website-cost': WebsiteCost,
-  'ai-automation-for-small-business': AiAutomation,
-  'cost-to-build-a-mobile-app': AppCost,
-  'reduce-cloud-costs': CloudCosts,
-  'what-is-full-stack-development': FullStack,
-  'react-native-vs-flutter': RnVsFlutter,
-  'staff-augmentation-vs-outsourcing': StaffAug,
-  'how-to-hire-a-software-development-company': HireCompany,
-  'cost-to-build-a-saas-mvp': SaasMvpCost,
-  'offshore-vs-us-software-development': OffshoreVsUs,
-}
-
-export default function BlogPost() {
+export default function BlogPost({ articles }) {
   const { slug } = useParams()
   const post = POST_BY_SLUG[slug]
-  const Body = BODIES[slug]
+  const Body = articles[`./content/${slug}.jsx`]
   if (!post || !Body) return <Navigate to="/blog" replace />
 
   const more = POSTS.filter((p) => p.slug !== slug)
@@ -121,7 +59,9 @@ export default function BlogPost() {
 
         <div className="mx-auto w-full max-w-[720px] px-5 py-14 sm:px-7 lg:py-20">
           <div className="article-prose">
-            <Body />
+            <Suspense key={slug} fallback={<p role="status">Loading article…</p>}>
+              <Body />
+            </Suspense>
           </div>
 
           {post.faqs?.length > 0 && (

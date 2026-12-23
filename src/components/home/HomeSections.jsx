@@ -1,10 +1,9 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PROJECT_BY_SLUG } from '../../data/portfolio'
 import { SPECIALIZED_LIST } from '../../data/services'
 import { FAQS } from '../../data/faq'
 
-import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 const PROGRAMS = [
   {
@@ -75,48 +74,18 @@ const STEPS = [
 ]
 
 export function Proof() {
-  const [current, setCurrent] = useState(0)
-  const change = (direction) => setCurrent((i) => (i + direction + FEATURED.length) % FEATURED.length)
   return (
-    <section className="shell chapter" id="case-studies" aria-label="Featured case studies">
-      <div className="chapter-heading">
-        <h2>Selected work</h2>
-        <Link to="/portfolio">
-          All projects <ArrowUpRight size={18} />
-        </Link>
-      </div>
-      <div aria-live="polite">
-        {FEATURED.map(([slug, metric, detail], index) => {
-          const project = PROJECT_BY_SLUG[slug]
-          return (
-            <Link key={slug} hidden={current !== index} className="feature" to={`/portfolio/${slug}`}>
-              <div className="preview">
-                <img loading="lazy" src={project.image} alt="" width="740" height="465" />
-              </div>
-              <div>
-                <span>{project.category}</span>
-                <h3>{project.title}</h3>
-                <p>{project.tagline}</p>
-                <strong>{metric}</strong>
-                <p>{detail}</p>
-                <b>
-                  View case study <ArrowUpRight size={18} />
-                </b>
-              </div>
-            </Link>
-          )
-        })}
-      </div>
-      <div className="picker">
-        <button onClick={() => change(-1)} aria-label="Previous project">
-          <ArrowLeft />
-        </button>
-        <span>
-          0{current + 1} / 0{FEATURED.length}
-        </span>
-        <button onClick={() => change(1)} aria-label="Next project">
-          <ArrowRight />
-        </button>
+    <section className="outcomes" aria-label="Project results">
+      <div className="shell">
+        {FEATURED.map(([slug, metric, detail]) => (
+          <Link key={slug} to={`/portfolio/${slug}`}>
+            <span>
+              {PROJECT_BY_SLUG[slug].category} <ArrowUpRight size={17} />
+            </span>
+            <strong>{metric}</strong>
+            <p>{detail}</p>
+          </Link>
+        ))}
       </div>
     </section>
   )

@@ -20,7 +20,7 @@ import NotFound from './pages/NotFound'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-export default function App() {
+export default function App({ articles }) {
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -34,7 +34,7 @@ export default function App() {
         <Route path="/woocommerce-development" element={<WooCommerceLanding />} />
         <Route path="/about" element={<About />} />
         <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/blog/:slug" element={<BlogPost articles={articles} />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Route>

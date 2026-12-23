@@ -1,15 +1,20 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import App from './App.jsx'
 
+// Load only the article selected by the reader.
+const articles = Object.fromEntries(
+  Object.entries(import.meta.glob('./content/*.jsx')).map(([path, load]) => [path, lazy(load)]),
+)
+
 const container = document.getElementById('root')
 const app = (
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <App articles={articles} />
       <Analytics />
     </BrowserRouter>
   </StrictMode>
