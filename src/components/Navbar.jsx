@@ -24,14 +24,13 @@ const LINKS = [
   { label: 'Services', to: '/services', menu: SERVICE_MENU, footer: 'View all services' },
   { label: 'Hire talent', to: '/hire-developers', menu: HIRE_MENU, footer: 'View all roles' },
   { label: 'Our work', to: '/portfolio' },
-  { label: 'Why us', to: '/#why' },
+  { label: 'About', to: '/about' },
   { label: 'Process', to: '/#process' },
 ]
 
 const MOBILE_LINKS = [
   ...LINKS,
   { label: 'Programs', to: '/#programs' },
-  { label: 'About', to: '/about' },
   { label: 'Blog', to: '/blog' },
   { label: 'FAQ', to: '/#faq' },
   { label: 'Contact', to: '/contact' },
@@ -238,7 +237,7 @@ export default function Navbar() {
     <header
       /* Above the floating WhatsApp button (z-60), so the open mobile sheet
          is not punctured by it. */
-      className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-[rgba(8,8,18,0.88)] backdrop-blur-[14px]"
+      className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-[rgba(3,6,16,0.8)] backdrop-blur-[14px]"
     >
       <div className="shell flex h-[76px] items-center gap-3 sm:gap-7">
         <Brand registered className="[&_sup]:hidden sm:[&_sup]:inline" />
@@ -272,7 +271,7 @@ export default function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-5">
-          <a href={CALL_URL} target="_blank" rel="noreferrer" className="btn btn-secondary px-3.5 text-[14px] sm:px-[22px] sm:text-[15px]">
+          <a href={CALL_URL} target="_blank" rel="noreferrer" className="btn btn-onDark px-3.5 text-[14px] sm:px-[22px] sm:text-[15px]">
             <span className="min-[380px]:hidden">Call us</span>
             <span className="hidden min-[380px]:inline">Book a call</span>
             <span className="arrow hidden sm:inline" aria-hidden="true">↗</span>

@@ -3,7 +3,7 @@
 /* ==========================================================================
    Blyskode design system
 
-   Near black ground, panels one step lighter, lavender for emphasis and violet
+   Near black ground, panels one step lighter, blue for emphasis and ice blue
    for the one action that matters on each screen. Mono labels carry the
    section numbers, an italic serif word carries the voice of each heading.
 
@@ -13,9 +13,9 @@
 
 @theme {
   /* Surfaces */
-  --color-paper: #080812;
-  --color-paper-soft: #10101e;
-  --color-paper-mute: #19192b;
+  --color-paper: #040711;
+  --color-paper-soft: #0b1120;
+  --color-paper-mute: #111c31;
 
   /* Text */
   --color-ink: #f5f6f8;
@@ -30,15 +30,15 @@
   --color-line-strong: #2a2c31;
 
   /* Accent */
-  --color-signal: #b9a7ff;
-  --color-signal-deep: #d6caff;
-  --color-signal-wash: #241d41;
-  --color-coral: #ae97ff;
+  --color-signal: #87bbff;
+  --color-signal-deep: #b4d9ff;
+  --color-signal-wash: #102443;
+  --color-coral: #91c3ff;
   --color-violet: #8b7cff;
   --color-lime: #c8f04a;
 
   /* Gradient stops */
-  --color-grad-from: #b9a7ff;
+  --color-grad-from: #87bbff;
   --color-grad-to: #8360ee;
 
   /* Support */
@@ -164,7 +164,7 @@
       box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  /* Lavender is the one primary action on a screen */
+  /* Ice blue is the one primary action on a screen */
   .btn-primary {
     color: var(--color-paper);
     background: var(--color-coral);
@@ -177,9 +177,9 @@
   }
   .btn-onDark {
     background: #fff;
-    color: #10101e;
+    color: #0b1120;
   }
-  /* The lavender to blue pill in the top bar */
+  /* The Ice blue pill in the top bar */
   .btn-grad {
     color: #fff;
     background: linear-gradient(135deg, var(--color-grad-from), var(--color-grad-to)) border-box;
@@ -189,10 +189,10 @@
       transform: translateY(-1px);
     }
     .btn-primary:hover {
-      background: #c8baff;
+      background: #bbdcff;
     }
     .btn-grad:hover {
-      box-shadow: 0 12px 28px -12px rgba(107, 77, 232, 0.9);
+      box-shadow: 0 12px 28px -12px rgba(23, 92, 210, 0.9);
     }
     .btn-secondary:hover,
     .btn-ghostDark:hover {
@@ -229,7 +229,7 @@
   /* Most cards are a single link filling the card. Keyboard users land on
      that link, so the card has to answer, not just the text inside it. */
   .card-hoverable:focus-within {
-    border-color: rgba(172, 146, 255, 0.45);
+    border-color: rgba(82, 149, 255, 0.45);
     transform: translateY(-3px);
     box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
   }
@@ -256,7 +256,7 @@
     position: fixed;
     left: 1rem;
     top: 1rem;
-    @apply rounded-full bg-white px-5 py-3 font-display text-[0.92rem] font-semibold text-[#10101e];
+    @apply rounded-full bg-white px-5 py-3 font-display text-[0.92rem] font-semibold text-[#0b1120];
   }
 
   /* Form fields ------------------------------------------------------------- */
@@ -272,14 +272,14 @@
     @apply border-signal bg-white/[0.06] outline-none;
   }
   select.field option {
-    background: #10101e;
+    background: #0b1120;
     color: #f5f6f8;
   }
   /* One chevron drawn by us, not whatever the platform supplies. */
   select.field {
     appearance: none;
     cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b9a7ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2387bbff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     padding-right: 2.6rem;
@@ -294,8 +294,8 @@
      viewport so it scrolls away with the section it belongs to. */
   .glow-top {
     background:
-      radial-gradient(900px 480px at 82% -10%, rgba(172, 146, 255, 0.16), transparent 60%),
-      radial-gradient(700px 420px at 8% 0%, rgba(107, 77, 232, 0.13), transparent 60%);
+      radial-gradient(900px 480px at 82% -10%, rgba(82, 149, 255, 0.16), transparent 60%),
+      radial-gradient(700px 420px at 8% 0%, rgba(23, 92, 210, 0.13), transparent 60%);
   }
   /* The faint 120px grid behind the top of a page, fading out downwards */
   .grid-bg {
@@ -330,7 +330,7 @@
 
   /* The opening block of an inner page, clearing the fixed header. */
   .page-head {
-    @apply pt-[96px] pb-10 sm:pt-[112px] sm:pb-14 lg:pt-[128px] lg:pb-16;
+    @apply pt-[96px] pb-10 sm:pt-[112px] sm:pb-14 lg:pt-[146px] lg:pb-24;
   }
 
   /* Gap between a section heading and the grid or list beneath it. */
@@ -347,9 +347,9 @@
   /* The gradient panel behind every closing call to action */
   .band-dark {
     background:
-      radial-gradient(900px 520px at 88% -10%, rgba(172, 146, 255, 0.22), transparent 60%),
-      radial-gradient(760px 520px at -8% 110%, rgba(135, 103, 229, 0.18), transparent 60%),
-      linear-gradient(135deg, #0d1533 0%, #1a1140 48%, #062f38 100%);
+      radial-gradient(900px 520px at 88% -10%, rgba(82, 149, 255, 0.22), transparent 60%),
+      radial-gradient(760px 520px at -8% 110%, rgba(79, 149, 255, 0.18), transparent 60%),
+      linear-gradient(135deg, #0d1533 0%, #0a275c 48%, #07152d 100%);
     border: 1px solid rgba(139, 124, 255, 0.38);
     position: relative;
     overflow: hidden;
@@ -389,7 +389,7 @@
   }
   .article-prose a {
     @apply text-signal underline underline-offset-[3px];
-    text-decoration-color: rgba(172, 146, 255, 0.4);
+    text-decoration-color: rgba(82, 149, 255, 0.4);
   }
   .article-prose a:hover {
     text-decoration-color: var(--color-signal);

@@ -31,14 +31,14 @@ export default function Portfolio() {
 
       <div ref={root}>
         <section className="section">
-          <div className="shell space-y-6">
+          <div className="shell grid gap-8 lg:grid-cols-2">
             {PROJECTS.map((project, i) => (
-              <article key={project.slug} data-reveal className="card card-hoverable group overflow-hidden">
+              <article key={project.slug} data-reveal className={`card card-hoverable group overflow-hidden ${i === 0 ? 'lg:col-span-2' : ''}`}>
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  className={`grid lg:grid-cols-2 ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}
+                  className={`grid ${i === 0 ? 'lg:grid-cols-2' : ''}`}
                 >
-                  <div className="aspect-[16/10] overflow-hidden border-b border-line lg:aspect-auto lg:border-b-0">
+                  <div className="aspect-[16/10] overflow-hidden border-b border-line lg:border-b-0">
                     <img
                       src={project.image}
                       alt={`${project.title}, a Blyskode project`}

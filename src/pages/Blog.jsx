@@ -57,7 +57,7 @@ export default function Blog() {
             )}
 
             {/* The rest, as an index */}
-            <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+            <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
               {rest.map((post) => (
                 <li key={post.slug} data-reveal>
                   <Link

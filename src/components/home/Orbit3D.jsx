@@ -1,81 +1,94 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 
-// A closed trefoil with a fluted surface. The grooves follow the tube's
-// arc length, so their spacing stays constant through the bends.
-function sculpture(T, canvas) {
-  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true })
-  const scene = new T.Scene()
-  const camera = new T.OrthographicCamera(-4, 4, 4, -4, 0.1, 30)
-  camera.position.z = 12
-  class Knot extends T.Curve {
-    getPoint(u, out = new T.Vector3()) {
-      const t = u * 2 * Math.PI
-      return out.set(Math.sin(t) + 2 * Math.sin(2*t),
-        Math.cos(t) - 2 * Math.cos(2*t), -1.12 * Math.sin(3*t))
+// Orthographic ray/sphere intersection. Only shade the visible strip of Earth.
+// Texture from https://github.com/vasturiano/three-globe/tree/master/example/img
+const fragmentShader = `
+  varying vec2 vUv;
+  uniform sampler2D earth;
+  uniform float aspect, longitude, tilt;
+  void main(){
+    float r = max(1.02*aspect, 2.1);
+    vec2 p = vec2((vUv.x-.5)*aspect, vUv.y-.58+r);
+    float d = length(p)-r;
+    float sun = exp(-3.8*pow(abs(vUv.x-.48),2.));
+    vec3 blue = vec3(.055,.31,1.);
+    vec3 ice = vec3(.52,.88,1.);
+    vec3 color;
+    if(d>0.){
+      color = blue*(.64*exp(-16.*d)+.26*exp(-5.*d))
+            + ice*(.92*exp(-124.*d));
+    } else {
+      vec3 n = vec3(p/r, sqrt(max(0.,1.-dot(p,p)/(r*r))));
+      n.yz = mat2(cos(tilt),sin(tilt),-sin(tilt),cos(tilt))*n.yz;
+      vec2 uv = vec2(.5 + atan(n.x,n.z)/6.2831853 + longitude,.5+asin(n.y)/3.14159265);
+      vec3 map = texture2D(earth,uv).rgb;
+      float lights = max(0.,map.r-.035);
+      color = vec3(.015,.026,.07)+map.b*vec3(.04,.21,.5)
+            + vec3(.85,1.32,1.85)*lights + lights*lights*vec3(1.5,.7,.2);
+      color += blue*(.9*exp(13.*d)+.16*exp(4.*d)) + ice*exp(74.*d);
     }
+    color *= .45+.65*sun;
+    color += vec3(.39,.63,1.)*exp(-abs(d)*14.-50.*pow(abs(vUv.x-.5),2.));
+    float opacity = (1.-smoothstep(.0,.39,d))*smoothstep(0.,.32,vUv.y);
+    gl_FragColor = vec4(color,opacity);
+  }`
+
+function start(T, canvas, image, paused) {
+  const renderer = new T.WebGLRenderer({ canvas, alpha: true, premultipliedAlpha: false })
+  const scene = new T.Scene()
+  const camera = new T.Camera()
+  const texture = new T.Texture(image)
+  texture.wrapS = T.RepeatWrapping
+  texture.needsUpdate = true
+  const geometry = new T.PlaneGeometry(2, 2)
+  const uniforms = {
+    earth: { value: texture },
+    aspect: { value: 1 },
+    longitude: { value: 0.043 },
+    tilt: { value: 0.43 },
   }
-  const geometry = new T.TubeGeometry(new Knot(), 480, 0.83, 64, true)
   const material = new T.ShaderMaterial({
-    vertexShader: `
-      varying vec3 n, pos;
-      varying float phase;
-      void main() {
-        phase = uv.x * 180.0 * 6.2831853;
-        vec3 p = position + normal * (0.017 * cos(phase));
-        n = normalMatrix * normal;
-        pos = (modelViewMatrix * vec4(p,1.)).xyz;
-        gl_Position = projectionMatrix * vec4(pos,1.);
-      }`,
-    fragmentShader: `
-      varying vec3 n, pos;
-      varying float phase;
-      void main() {
-        vec3 N = normalize(n);
-        vec3 T = normalize(cross(dFdx(pos),N)*dFdy(phase) - cross(dFdy(pos),N)*dFdx(phase));
-        float groove = sin(phase) * (1. - smoothstep(1.8,4.,fwidth(phase)));
-        vec3 F = normalize(N + 0.46 * groove * T);
-        vec3 R = reflect(vec3(0.,0.,-1.),F);
-        float key = clamp(dot(F,normalize(vec3(-.6,.85,.4))),0.,1.);
-        float rim = pow(1.-abs(N.z),2.);
-        float strip = pow(max(0.,1.-abs(R.y-.38)),5.);
-        float edge = pow(max(0.,1.-abs(R.x+.68)),7.);
-        vec3 c = mix(vec3(.075,.032,.25), vec3(.38,.24,.98), .5+.5*F.y);
-        c += vec3(.43,.43,.32)*key*key;
-        c += vec3(.65,.67,.75)*strip + vec3(.49,.38,.62)*edge;
-        c += vec3(.32,.31,.7)*rim + vec3(.12,.04,.28)*max(0.,-R.y);
-        c *= smoothstep(-15.,-10.6,pos.z) * .8 + .2;
-        gl_FragColor = vec4(c,1.);
-      }`,
+    uniforms,
+    fragmentShader,
+    vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}',
   })
-  const mesh = new T.Mesh(geometry, material)
-  scene.add(mesh)
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  mesh.rotation.set(.22, -.16, .5)
-  let frame, last = 0, time = 0, visible = false, x = 0, y = 0
-  function draw(now) {
-    if (!visible || document.hidden || reduced.matches) return
-    frame = requestAnimationFrame(draw)
-    if (now - last < 1000 / 62) return
-    time += Math.min(now-last, 50) / 1000
-    last = now
-    mesh.rotation.x += (.23 + .23*Math.sin(time*.56) + y - mesh.rotation.x)*.065
-    mesh.rotation.y += (-.28 + .24*Math.cos(time*.42) + x - mesh.rotation.y)*.065
-    mesh.rotation.z = .36 + .24*Math.sin(time*.32)
+  scene.add(new T.Mesh(geometry, material))
+  let frame,
+    last = 0,
+    visible = false,
+    x = 0,
+    y = 0,
+    shift = 0
+  function render() {
     renderer.render(scene, camera)
     canvas.classList.add('ready')
   }
+  function tick(now) {
+    if (!visible || document.hidden || paused.current) return
+    frame = requestAnimationFrame(tick)
+    const elapsed = Math.min(64, now - last)
+    if (elapsed < 30) return
+    last = now
+    const delta = (x - shift) * 0.05
+    shift += delta
+    uniforms.longitude.value += elapsed * 0.000004 + delta
+    uniforms.tilt.value += (0.43 + y - uniforms.tilt.value) * 0.05
+    render()
+  }
   function resume() {
     cancelAnimationFrame(frame)
-    if (reduced.matches) canvas.classList.remove('ready')
-    draw(performance.now())
+    tick(performance.now())
   }
   function move(e) {
-    x = (e.clientX / innerWidth - .5)*.55
-    y = (e.clientY / innerHeight - .5)*.45
+    x = (e.clientX / innerWidth - 0.5) * 0.035
+    y = (e.clientY / innerHeight - 0.5) * 0.08
   }
   const resize = new ResizeObserver(() => {
-    const size = Math.min(1080, canvas.clientWidth * Math.min(2, devicePixelRatio))
-    renderer.setSize(size, size, false)
+    const scale = Math.min(devicePixelRatio, 1.5, 2200 / canvas.clientWidth)
+    uniforms.aspect.value = canvas.clientWidth / canvas.clientHeight
+    renderer.setSize(canvas.clientWidth * scale, canvas.clientHeight * scale, false)
+    render()
   })
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
@@ -85,41 +98,74 @@ function sculpture(T, canvas) {
   observer.observe(canvas)
   window.addEventListener('pointermove', move)
   document.addEventListener('visibilitychange', resume)
-  reduced.addEventListener('change', resume)
-  return () => {
-    visible = false
-    cancelAnimationFrame(frame)
-    resize.disconnect()
-    observer.disconnect()
-    window.removeEventListener('pointermove', move)
-    document.removeEventListener('visibilitychange', resume)
-    reduced.removeEventListener('change', resume)
-    canvas.classList.remove('ready')
-    geometry.dispose()
-    material.dispose()
-    renderer.dispose()
+  return {
+    resume,
+    dispose() {
+      visible = false
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      resize.disconnect()
+      window.removeEventListener('pointermove', move)
+      document.removeEventListener('visibilitychange', resume)
+      geometry.dispose()
+      material.dispose()
+      texture.dispose()
+      renderer.dispose()
+    },
   }
 }
 
 export default function Orbit3D() {
-  const ref = useRef(null)
+  const canvas = useRef(null)
+  const paused = useRef(false)
+  const animation = useRef(null)
+  const [stopped, setStopped] = useState(false)
+  const [ready, setReady] = useState(false)
+  function pause(value) {
+    paused.current = value
+    setStopped(value)
+    animation.current?.resume()
+  }
   useEffect(() => {
-    const canvas = ref.current
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => pause(reduced.matches)
+    update()
+    const node = canvas.current
+    if (reduced.matches || !node.getContext('webgl2', { alpha: true, premultipliedAlpha: false })) return
     let active = true
-    let dispose
-    import('three').then(T => {
-      if (active) dispose = sculpture(T, canvas)
-    }).catch(() => { /* Keep the static render if WebGL is unavailable. */ })
+    const image = new Image()
+    image.src = '/earth-night.jpg'
+    Promise.all([import('three'), image.decode()])
+      .then(([T]) => {
+        if (!active) return
+        animation.current = start(T, node, image, paused)
+        setReady(true)
+      })
+      .catch(() => {
+        /* The static horizon remains visible. */
+      })
+    reduced.addEventListener('change', update)
     return () => {
       active = false
-      dispose?.()
+      reduced.removeEventListener('change', update)
+      animation.current?.dispose()
+      animation.current = null
     }
   }, [])
   return (
-    <div className="sculpture" aria-hidden="true">
-      <canvas ref={ref} />
-    </div>
+    <>
+      <div className="horizon" aria-hidden="true">
+        <canvas ref={canvas} />
+      </div>
+      {ready && (
+        <button
+          className="motion-control"
+          onClick={() => pause(!stopped)}
+          aria-label={stopped ? 'Play Earth animation' : 'Pause Earth animation'}
+        >
+          {stopped ? <Play size={15} /> : <Pause size={15} />}
+        </button>
+      )}
+    </>
   )
 }

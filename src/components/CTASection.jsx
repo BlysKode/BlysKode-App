@@ -19,7 +19,7 @@ export default function CTASection({ titleAs: Title = 'h2', detailed = false }) 
     <section id="contact" className="relative overflow-hidden pt-16 sm:pt-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-[-10%] bottom-[-35%] h-[70%] bg-[radial-gradient(50%_100%_at_50%_100%,rgba(172,146,255,0.24),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-[-10%] bottom-[-35%] h-[70%] bg-[radial-gradient(50%_100%_at_50%_100%,rgba(82,149,255,0.24),transparent_70%)]"
       />
       <div className="shell relative grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">

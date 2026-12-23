@@ -9,12 +9,19 @@ export default function PageCTA({
     <section className="pb-4 sm:pb-8">
       <div className="shell">
         <div className="band-dark rounded-[34px] px-6 py-12 sm:px-12 sm:py-16 lg:px-[72px]">
-          <div className="relative max-w-2xl">
-            <h2 className=" text-[1.7rem] leading-[1.25] text-white sm:text-[2.1rem]">{heading}</h2>
-            <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.65] text-[#b3bdd2]">{sub}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+          <div className="relative grid items-center gap-6 lg:grid-cols-[1.35fr_1fr]">
+            <div>
+              <h2 className="text-[2rem] leading-[1.1] tracking-tight text-white sm:text-[2.8rem]">
+                {heading}
+              </h2>
+              <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.65] text-[#b3bdd2]">{sub}</p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
               <Link to="/contact" className="btn btn-primary">
-                Get a scoped estimate <span className="arrow" aria-hidden="true">↗</span>
+                Get a scoped estimate{' '}
+                <span className="arrow" aria-hidden="true">
+                  ↗
+                </span>
               </Link>
               <a
                 href="https://calendly.com/blyskode/30min"

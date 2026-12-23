@@ -41,13 +41,13 @@ const LINK = 'inline-block py-1.5 transition-colors hover:text-ink'
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-line sm:mt-20">
+    <footer className="mt-16 border-t border-line bg-paper-soft sm:mt-20">
       <div className="shell pt-12 pb-24 sm:pb-12">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-[1.5fr_1fr_1fr_0.7fr]">
           <div className="col-span-2 lg:col-span-1">
             <Brand registered />
             <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-muted">
-              Custom software, AI and cloud for growing businesses. Demoed every week, owned by
+              Custom software, AI and cloud for growing businesses. Weekly demos and full code ownership for
               you. Brooklyn, New York, working worldwide.
             </p>
             <ul className="mt-4 text-[15px] text-ink-soft">
@@ -95,6 +95,9 @@ export default function Footer() {
           ))}
         </div>
 
+        <div aria-hidden="true" className="mt-14 text-center text-[18vw] font-semibold leading-none tracking-[-0.07em] text-signal/20 xl:text-[230px]">
+          Blyskode
+        </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-[13px] text-faint sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} Blyskode. All rights reserved.</p>
           <p>Custom software, AI and cloud engineering</p>
