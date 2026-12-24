@@ -33,8 +33,14 @@ import AccountingDocs from '../content/accounting-document-collection-automation
 import CartRecovery from '../content/shopify-abandoned-cart-recovery-automation.jsx'
 import ProductQuestions from '../content/shopify-product-question-automation.jsx'
 import AccountingOnboarding from '../content/accounting-client-onboarding-automation.jsx'
+import SubscriptionSave from '../content/shopify-subscription-save-flow-automation.jsx'
+import ReviewCollection from '../content/shopify-review-collection-automation.jsx'
+import AccountingDeadlines from '../content/accounting-deadline-reminder-automation.jsx'
 
 const BODIES = {
+  'shopify-subscription-save-flow-automation': SubscriptionSave,
+  'shopify-review-collection-automation': ReviewCollection,
+  'accounting-deadline-reminder-automation': AccountingDeadlines,
   'shopify-abandoned-cart-recovery-automation': CartRecovery,
   'shopify-product-question-automation': ProductQuestions,
   'accounting-client-onboarding-automation': AccountingOnboarding,

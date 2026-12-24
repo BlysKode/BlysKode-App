@@ -70,6 +70,11 @@ export default function Post() {
         size or variant first time. For the seasonal wave, see our{' '}
         <Link to="/blog/january-returns-shopify-automation">January returns automation</Link> and{' '}
         <Link to="/blog/refund-status-automation-shopify">refund status automation</Link> guides.
+        For repeat revenue, see our{' '}
+        <Link to="/blog/shopify-subscription-save-flow-automation">subscription save flow</Link>{' '}
+        and{' '}
+        <Link to="/blog/shopify-review-collection-automation">review collection automation</Link>{' '}
+        guides.
       </p>
 
       <h2>When do inventory and operations need automation?</h2>

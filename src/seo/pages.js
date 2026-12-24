@@ -231,6 +231,11 @@ const ORG = {
     'Shopify Product Question Automation',
     'Accounting Client Onboarding Automation',
     'Client Status Communication',
+    'Shopify Subscription Save Flow',
+    'Subscription Cancellation Automation',
+    'Shopify Review Collection Automation',
+    'Accounting Deadline Reminder Automation',
+    'Missing Items Dashboard',
   ],
   sameAs: [
     'https://www.linkedin.com/company/blyskode',

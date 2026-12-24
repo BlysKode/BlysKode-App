@@ -3,6 +3,69 @@
 
 export const POSTS = [
   {
+    slug: 'shopify-subscription-save-flow-automation',
+    title: 'Shopify Subscription Save Flow: Pause, Skip and Swap Before Cancel',
+    seoTitle: 'Shopify Subscription Save Flow Automation Guide',
+    description:
+      'Shopify subscription save flow automation: reason first cancel routing to pause, skip, swap or smaller pack, with approved offers and payment recovery.',
+    excerpt:
+      'Most cancellations are a timing problem, not a product verdict. Here is the reason first save flow that offers pause, skip and swap before cancel.',
+    date: '2026-12-24',
+    updated: '2026-12-24',
+    dateLabel: 'December 24, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Ecommerce'],
+    readMins: 7,
+    faqs: [
+      ['How does a Shopify subscription save flow work?', 'When a subscriber clicks cancel, the flow asks the reason first, then routes to the matching fix: pause or skip for too much product, swap for wrong fit, smaller pack or slower cadence for price, and a human for delivery problems.'],
+      ['Should a save flow offer a discount first?', 'No. Answer the reason with a change to the order first, and use only an owner approved discount with caps as the last offer, so subscribers do not learn that threatening to cancel earns a coupon.'],
+      ['What about failed subscription payments?', 'Dunning automation retries the charge, sends a card update link by email and SMS, and warns before the subscription lapses, while card expiry reminders prevent failures before they happen.'],
+      ['Who builds Shopify subscription save flow automation?', 'Blyskode builds reason first save flows inside Shopify, your subscription app and your current channels, shipped weekly with weekly demos and 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'shopify-review-collection-automation',
+    title: 'Shopify Review Collection Automation: Ask After Delivery, Rescue Unhappy Buyers',
+    seoTitle: 'Shopify Review Collection Automation Guide',
+    description:
+      'Shopify review collection automation asks after delivery and use, checks rating privately, invites photo reviews and routes unhappy buyers to a human.',
+    excerpt:
+      'Ask on shipment day and you review an unopened parcel. Here is the delivery timed workflow that collects photo reviews and rescues unhappy buyers.',
+    date: '2026-12-24',
+    updated: '2026-12-24',
+    dateLabel: 'December 24, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Ecommerce'],
+    readMins: 7,
+    faqs: [
+      ['When should a Shopify store ask for a review?', 'After delivery plus a wait matched to the product: days for consumables, a week or more for apparel, shoes and durable goods, with one gentle reminder and no third ask.'],
+      ['How does private rating first review collection work?', 'The customer taps a private rating first. Happy customers are invited to review publicly with a photo, unhappy customers get an apology and a named human route to a fix.'],
+      ['Who should not receive a review request?', 'Anyone with a refund or return in progress, an open complaint, a review already left for that product, an opt out, or a recent review request.'],
+      ['Who builds Shopify review collection automation?', 'Blyskode builds delivery timed review workflows inside Shopify and your current email, SMS, chat and review tools, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+  {
+    slug: 'accounting-deadline-reminder-automation',
+    title: 'Accounting Deadline Reminder Automation: Missing Items Board for January',
+    seoTitle: 'Accounting Deadline Reminder Automation Guide',
+    description:
+      'Accounting deadline reminder automation: missing items dashboard, missing only reminders via secure portal, tightening cadence and human escalation.',
+    excerpt:
+      'January chasing fails when reminders repeat the full list. Here is the missing items board and cadence that tightens toward each filing deadline.',
+    date: '2026-12-24',
+    updated: '2026-12-24',
+    dateLabel: 'December 24, 2026',
+    author: 'Blyskode Team',
+    tags: ['AI Automation', 'Accounting Firms'],
+    readMins: 7,
+    faqs: [
+      ['What is accounting deadline reminder automation?', 'A missing items dashboard per client and engagement, with reminders that name only still missing items through a secure portal, on a cadence that tightens as each filing deadline approaches.'],
+      ['How should reminder cadence change near a deadline?', 'Start wide with early organizer waves, shorten reminders as the deadline nears, and escalate to a human call list in the final days instead of another automated email.'],
+      ['Can reminders include documents or tax advice?', 'No. Reminders name missing items and link to the secure portal only. Documents, account numbers and tax advice never travel in reminder messages, and AI gives no tax advice.'],
+      ['Who builds accounting deadline reminder automation?', 'Blyskode builds deadline boards and reminder workflows inside your practice system with secure portal collection, shipped weekly with 100 percent code ownership.'],
+    ],
+  },
+  {
     slug: 'shopify-abandoned-cart-recovery-automation',
     title: 'Shopify Abandoned Cart Recovery: Answer the Question That Stopped Them',
     seoTitle: 'Shopify Abandoned Cart Recovery Automation Guide',

@@ -151,7 +151,11 @@ export default function Post() {
         business day and 100 percent code ownership. Email{' '}
         <a href="mailto:info@blyskode.com">info@blyskode.com</a> or{' '}
         <Link to="/contact">tell us how document chasing works today</Link> and we will map the
-        workflow before January.
+        workflow before January. For the deadline layer, see our{' '}
+        <Link to="/blog/accounting-deadline-reminder-automation">
+          deadline reminder automation guide
+        </Link>
+        .
       </p>
       <p>
         <strong>Sources:</strong> December 2026 CPA firm automation and tax season document
